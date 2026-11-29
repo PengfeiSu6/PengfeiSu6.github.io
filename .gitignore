@@ -10,3 +10,11 @@ Thumbs.db
 # 本地生成物
 node_modules/
 dist/
+
+# LaTeX 中间文件（保留 cv/Pengfei_Su_CV.pdf）
+cv/*.aux
+cv/*.out
+cv/*.toc
+cv/*.fls
+cv/*.fdb_latexmk
+cv/*.synctex.gz
