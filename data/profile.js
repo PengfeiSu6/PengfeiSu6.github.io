@@ -162,12 +162,15 @@ window.SITE_PROFILE = {
 
   /* ========================================================== 05 成果与荣誉 */
   /* [原文] 来源：简历「科研成果 · 学术论文」代表性成果 5 篇。
-     期刊卷期、影响因子与引用数按简历原文录入，未做外部核对。 */
+     期刊卷期、影响因子与引用数按简历原文录入，未做外部核对。
+     第 1 篇已按 Crossref 改为正式出版信息：vol. 373, article 122384，
+     2027.02（2026-11 在线发表），DOI 10.1016/j.enconman.2026.122384。
+     题名中的连字符以 Crossref 为准；影响因子仍为简历快照，未另作更新。 */
   publications: [
     {
       authors: "Su, P., Zhou, Y., Li, H., Perez, H. and Wu, J.",
-      title: "Decarbonisation Pathways for a Steel Plant within an Evolving Hydrogen Driven Regional Energy System",
-      venue: "Energy Conversion and Management · Accepted",
+      title: "Decarbonisation Pathways for a Steel Plant within an Evolving Hydrogen-driven Regional Energy System",
+      venue: "Energy Conversion and Management, vol. 373, article 122384 · 2027.02",
       note: "SCI · IF=11.8 · 中科院一区 Top"
     },
     {
