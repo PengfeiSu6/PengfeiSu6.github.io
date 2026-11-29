@@ -1,0 +1,210 @@
+% Pengfei Su — academic CV
+%
+% Layout modeled on the public CV of Ruike Lyu
+% (https://github.com/ruikelyu/ruikelyu.github.io , files/CV_Ruike_Lyu.pdf).
+% That repository is an academic-pages site under the MIT License
+% (Copyright 2016 Michael Rose). This file is an original LaTeX document:
+% it does not copy that theme's code or Lyu's biographical text.
+%
+% Content is limited to facts published on https://pengfeisu6.github.io
+% (English pages, which match the Chinese pages). Do not add a fact here
+% until it is on the website.
+%
+% TODOs — missing on the website, so omitted from the PDF:
+% - Current city. data/profile.js records only a hometown and says not to
+%   display it; the header therefore has no location.
+% - Postdoctoral advisor. A mentor line was removed from the public site.
+% - Ph.D. thesis title, department names beyond "Electrical Engineering",
+%   and honors such as "with distinction".
+% - Papers beyond the representative list. The site says more than 10
+%   SCI/EI-indexed papers; only the five itemized papers are included.
+% - Patents beyond the four itemized ones. The site says 9 filed and 3
+%   granted; the three granted patents and one filed patent below are the
+%   ones written out on the Publications page.
+% - Teaching and mentoring. No such entries exist, so that section is omitted.
+% - Impact factors and citation counts. They appear on the website as undated
+%   snapshots and are not copied here.
+% - Conference-paper DOIs and a patent number for the 2026 filing.
+%
+\documentclass[10pt]{article}
+
+\usepackage[letterpaper,left=0.72in,right=0.72in,top=0.58in,bottom=0.58in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage{fancyhdr}
+
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small Pengfei Su}
+\fancyhead[R]{\small\thepage}
+\thispagestyle{empty}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{0.72em}%
+  {\bfseries\normalsize #1}\par\vspace{1.5pt}%
+  \hrule height 0.5pt\par\vspace{0.32em}%
+}
+
+\newcommand{\cvsectionnote}[2]{%
+  \vspace{0.72em}%
+  \noindent{\bfseries\normalsize #1}\hfill{\scriptsize #2}\par\vspace{1.5pt}%
+  \hrule height 0.5pt\par\vspace{0.32em}%
+}
+
+\newcommand{\cvsub}[1]{%
+  \vspace{0.18em}%
+  {\bfseries #1}\par\vspace{0.18em}%
+}
+
+% #1 institution, #2 dates, #3 role, #4 place (may be empty)
+\newcommand{\entry}[4]{%
+  \noindent
+  \begin{minipage}[t]{0.76\textwidth}
+    \textbullet\ \textbf{#1}\\
+    \textit{#3}%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.22\textwidth}
+    \raggedleft #2\\
+    \if\relax\detokenize{#4}\relax\else\raggedleft #4\fi
+  \end{minipage}\par\vspace{0.34em}%
+}
+
+\newcommand{\award}[2]{%
+  \noindent
+  \begin{minipage}[t]{0.86\textwidth}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 #1\end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.12\textwidth}\raggedleft #2\end{minipage}\par\vspace{0.14em}%
+}
+
+% #1 label such as J.3, #2 citation text
+\newcommand{\pub}[2]{%
+  \noindent
+  \begin{minipage}[t]{0.38in}
+    \raggedleft [#1]
+  \end{minipage}\hspace{0.45em}%
+  \begin{minipage}[t]{\dimexpr\textwidth-0.38in-0.45em\relax}
+    #2%
+  \end{minipage}\par\vspace{0.28em}%
+}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries PENGFEI SU}\\[0.42em]
+{\small
+  \href{https://pengfeisu6.github.io}{https://pengfeisu6.github.io}
+  \ \textbar\ %
+  \href{mailto:aca_spf@163.com}{aca\_spf@163.com}
+}\\[0.32em]
+{\small Industrial load flexibility, steelmaking process scheduling,\\
+hybrid energy storage and demand response, and multi-energy system coordination}
+\end{center}
+
+\cvsection{RESEARCH APPOINTMENTS}
+
+\entry{Great Bay University \& Research Institute of\\ Tsinghua University in Shenzhen}
+{Sep.\ 2025--Present}
+{Postdoctoral Fellow}
+{}
+
+\cvsection{PROFESSIONAL EXPERIENCE}
+
+\entry{Sungrow Power Supply Co., Ltd.}
+{Jul.\ 2020--Jan.\ 2021}
+{Electrical Engineer}
+{}
+
+\cvsection{EDUCATION}
+
+\entry{Cardiff University, UK}
+{Mar.\ 2021--Jun.\ 2025}
+{Ph.D.\ in Electrical Engineering. Supervisors: Yue Zhou, Jianzhong Wu, and Meysam Qadrdan}
+{}
+
+\entry{Tianjin University}
+{Sep.\ 2017--Jan.\ 2020}
+{M.Sc.\ in Electrical Engineering}
+{}
+
+\entry{Northeast Electric Power University}
+{Sep.\ 2013--Jun.\ 2017}
+{B.Eng.\ in Electrical Engineering and Automation}
+{}
+
+\cvsectionnote{PUBLICATIONS}
+{J\,=\,JOURNAL ARTICLE,\ \ C\,=\,CONFERENCE PAPER,\ \ P\,=\,PATENT,\ \ *\,=\,CORRESPONDING AUTHOR}
+
+\cvsub{Journal Articles}
+
+\pub{J.3}{\textbf{P. Su}, Y. Zhou*, H. Li, H. D. Perez, and J. Wu, ``\href{https://doi.org/10.1016/j.enconman.2026.122384}{Decarbonisation pathways for a steel plant within an evolving hydrogen-driven regional energy system},'' \emph{Energy Conversion and Management}, vol.~373, Art.~no.~122384, Feb.\ 2027.}
+
+\pub{J.2}{\textbf{P. Su}, Y. Zhou*, H. Li, H. D. Perez, and J. Wu, ``\href{https://doi.org/10.1016/j.apenergy.2025.125412}{Cost-effective scheduling of a hydrogen-based iron and steel plant powered by a grid-assisted renewable energy system},'' \emph{Applied Energy}, vol.~384, Art.~no.~125412, Apr.\ 2025.}
+
+\pub{J.1}{\textbf{P. Su}, Y. Zhou*, and J. Wu, ``\href{https://doi.org/10.1016/j.jclepro.2023.139350}{Multi-objective scheduling of a steelmaking plant integrated with renewable energy sources and energy storage systems: Balancing costs, emissions and make-span},'' \emph{Journal of Cleaner Production}, vol.~428, Art.~no.~139350, 2023.}
+
+\cvsub{Conference Papers}
+
+\pub{C.2}{\textbf{P. Su} and Y. Zhou, ``Demand response from steelmaking process coordinated with energy storage systems,'' \emph{IEEE PES Innovative Smart Grid Technologies Europe (ISGT EUROPE)}, pp.~1--5, 2023. (Oral presentation)}
+
+\pub{C.1}{\textbf{P. Su} and Y. Zhou, ``Optimal scheduling of steelmaking process considering multiple electricity bill components,'' \emph{IEEE Conference on Energy Internet and Energy System Integration (EI\textsuperscript{2})}, pp.~4287--4291, 2023. (Oral presentation)}
+
+\cvsub{Patents}
+
+\pub{P.4}{Chen Ge, \textbf{Pengfei Su}, and Deng Haoran, ``Method, Apparatus and Program Product for Optimising Steelmaking Production Scheduling,'' Chinese invention patent, filed 18 Sep.\ 2026.}
+
+\pub{P.3}{\textbf{Pengfei Su}, Lyu Jiandang, Gao Chao, and Zhang Rui, ``Fault Detection Method, Device and Medium for Photovoltaic Inverters,'' Chinese invention patent CN112731022B, granted 23 Jun.\ 2023.}
+
+\pub{P.2}{\textbf{Pengfei Su}, Yang Zongjun, and Li Fan, ``State Detection Method, Apparatus and Computer-Readable Storage Medium for Photovoltaic Inverters,'' Chinese invention patent CN113092900B, granted 7 Apr.\ 2023.}
+
+\pub{P.1}{Wang Dan, Ma Xiran, and \textbf{Pengfei Su}, ``Local Control Method for an Energy Management Unit of a Household Microgrid Energy Router,'' Chinese invention patent CN110535190B, granted 5 May 2023.}
+
+\cvsection{SELECTED RESEARCH PROJECTS}
+
+\entry{SUSTAIN Manufacturing Hub}
+{Mar.\ 2019--Sep.\ 2026}
+{Lead of Feasibility Study Sub-project 1 (EP/S018107/1), EPSRC}
+{}
+\noindent\hspace{1.15em}Mechanism-based multi-objective day-ahead scheduling optimisation for steel plants. Developed energy management algorithms for electric arc furnace steelmaking and supported deployment on a steel-plant digital-twin testbed.\par\vspace{0.35em}
+
+\noindent\begin{minipage}{\textwidth}
+\entry{\href{https://cordis.europa.eu/project/id/101096946}{FlexCHESS}}
+{Dec.\ 2022--Nov.\ 2025}
+{Key researcher, EU Horizon Europe 101096946}
+{}
+\noindent\hspace{1.15em}Flexibility services from interconnected hybrid energy storage systems that combine industrial process flexibility with storage. Related results were presented orally at IEEE PES ISGT Europe and IEEE EI\textsuperscript{2}.\par\vspace{0.35em}
+\end{minipage}
+
+\entry{\href{https://gtr.ukri.org/projects?ref=EP\%2FT021969\%2F1\#/tabOverview}{MC2}}
+{Mar.\ 2020--Mar.\ 2024}
+{Key researcher, NSFC--EPSRC EP/T021969/1}
+{}
+\noindent\hspace{1.15em}District-level coordinated control of cyber-physical urban energy systems. Assessed industrial load flexibility and its potential to provide demand-response services, and developed a digital-twin method for flexible steel-plant operation with SUSTAIN.\par\vspace{0.15em}
+
+\cvsection{ACADEMIC AND PROFESSIONAL SERVICE}
+
+\noindent\textbullet\ IEEE Member; CIGRE UK NGN Member.\par\vspace{0.22em}
+\noindent\textbullet\ Guest editor, \emph{Electronics} special issue ``AI-Enabled Demand-Side Flexibility: Forecasting, Coordination and Market Participation'' (submission deadline 15 Jul.\ 2027).\par\vspace{0.22em}
+\noindent\textbullet\ Guest editor, \emph{Electric Power} special column ``Key Technologies for Adjustable Capability and Interaction of Diverse Loads for Safe and Stable Operation of New-Type Power Systems'' (submission deadline 31 Dec.\ 2026).\par\vspace{0.22em}
+\noindent\textbullet\ Chair of special sessions at IEEE EI\textsuperscript{2} 2026, IEEE I\&CPS Asia 2026, and other conferences.\par\vspace{0.22em}
+\noindent\textbullet\ Invited talk in a special session at IEEE EI\textsuperscript{2} 2026.\par\vspace{0.22em}
+\noindent\textbullet\ Reviewer for \emph{Applied Energy}, \emph{Journal of Cleaner Production}, \emph{Energy}, and other journals.\par
+
+\cvsection{SELECTED HONORS AND AWARDS}
+
+\award{Outstanding Organisation Award, IEEE I\&CPS Asia 2026}{2026}
+\award{Best Reviewer Award, ICSCGE 2026}{2026}
+\award{Best Poster Award, Sustainability in Steel SUSTAIN Conference}{2024}
+\award{China Scholarship Council (CSC) Scholarship for Overseas Study}{2020}
+\award{Quarterly Star, Technology Department, Sungrow Sunshine Smart Maintenance subsidiary}{2020}
+\award{Outstanding Graduate, Tianjin University}{2020}
+\award{Outstanding Paper Award, \emph{Electric Power Construction}}{2019}
+\award{Second Prize, North China Division, China College Students' `Internet+' Innovation and Entrepreneurship Competition (blockchain-based Internet innovation)}{2018}
+
+\end{document}

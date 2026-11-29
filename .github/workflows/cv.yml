@@ -1,0 +1,30 @@
+name: Build CV
+
+on:
+  pull_request:
+    paths:
+      - "cv/**"
+      - ".github/workflows/cv.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "cv/**"
+      - ".github/workflows/cv.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile CV
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: Pengfei_Su_CV.tex
+          working_directory: cv
+          compiler: pdflatex
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pengfei_Su_CV
+          path: cv/Pengfei_Su_CV.pdf
