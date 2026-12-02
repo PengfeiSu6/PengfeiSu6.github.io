@@ -168,12 +168,6 @@ window.SITE_PROFILE = {
      题名中的连字符以 Crossref 为准；影响因子仍为简历快照，未另作更新。 */
   publications: [
     {
-      authors: "Chen, G., Qiu, Y., Zhang, S., Su, P., Deng, H. and Zhang, H.",
-      title: "A Convexified Eulerian Framework for Scalable Coordination of Massive DER Populations",
-      venue: "arXiv:2604.21259 · 2026.04",
-      note: "preprint"
-    },
-    {
       authors: "Chen, G., Zhang, J., Su, P. and Deng, H.",
       title: "Convex Mean-Field Charging Scheduling of Large-Scale EV Populations",
       venue: "2026 11th Asia Conference on Power and Electrical Engineering (ACPEE), pp. 1506–1512 · 2026.04",
@@ -184,6 +178,12 @@ window.SITE_PROFILE = {
       title: "Decarbonisation Pathways for a Steel Plant within an Evolving Hydrogen-driven Regional Energy System",
       venue: "Energy Conversion and Management, vol. 373, article 122384 · 2027.02",
       note: "SCI · IF=11.8 · 中科院一区 Top"
+    },
+    {
+      authors: "Chen, G., Qiu, Y., Zhang, S., Su, P., Deng, H. and Zhang, H.",
+      title: "A Convexified Eulerian Framework for Scalable Coordination of Massive DER Populations",
+      venue: "arXiv:2604.21259 · 2026.04",
+      note: "arXiv preprint"
     },
     {
       authors: "Su, P., Zhou, Y., Li, H., Perez, H. and Wu, J.",
