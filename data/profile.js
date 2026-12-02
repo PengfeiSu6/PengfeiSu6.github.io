@@ -192,12 +192,6 @@ window.SITE_PROFILE = {
       note: "SCI · IF=12.2 · 引用 27 · 中科院一区 TOP"
     },
     {
-      authors: "Wang, K., Wang, J., Su, P. and Zhang, S.",
-      title: "Coordinated Reconfiguration with Energy Storage System for Load Restoration in Integrated Electric and Heating Systems",
-      venue: "Electronics, vol. 13, no. 10, article 1931 · 2024.05",
-      note: "CC BY 4.0 · DOI 10.3390/electronics13101931"
-    },
-    {
       authors: "Su, P., Zhou, Y. and Wu, J.",
       title: "Multi-Objective Scheduling of a Steelmaking Plant Integrated with Renewable Energy Sources and Energy Storage Systems: Balancing Costs, Emissions and Make-span",
       venue: "Journal of Cleaner Production, vol. 428, article 139350 · 2023",
