@@ -168,6 +168,18 @@ window.SITE_PROFILE = {
      题名中的连字符以 Crossref 为准；影响因子仍为简历快照，未另作更新。 */
   publications: [
     {
+      authors: "Chen, G., Qiu, Y., Zhang, S., Su, P., Deng, H. and Zhang, H.",
+      title: "A Convexified Eulerian Framework for Scalable Coordination of Massive DER Populations",
+      venue: "arXiv:2604.21259 · 2026.04",
+      note: "preprint"
+    },
+    {
+      authors: "Chen, G., Zhang, J., Su, P. and Deng, H.",
+      title: "Convex Mean-Field Charging Scheduling of Large-Scale EV Populations",
+      venue: "2026 11th Asia Conference on Power and Electrical Engineering (ACPEE), pp. 1506–1512 · 2026.04",
+      note: "DOI 10.1109/acpee69242.2026.11524468"
+    },
+    {
       authors: "Su, P., Zhou, Y., Li, H., Perez, H. and Wu, J.",
       title: "Decarbonisation Pathways for a Steel Plant within an Evolving Hydrogen-driven Regional Energy System",
       venue: "Energy Conversion and Management, vol. 373, article 122384 · 2027.02",
@@ -175,14 +187,20 @@ window.SITE_PROFILE = {
     },
     {
       authors: "Su, P., Zhou, Y., Li, H., Perez, H. and Wu, J.",
-      title: "Cost-Effective Scheduling of a Hydrogen-based Iron and Steel Plant Supplied by a Grid-assisted Renewable Energy System",
-      venue: "Applied Energy, vol. 384 · 2025.04",
+      title: "Cost-Effective Scheduling of a Hydrogen-based Iron and Steel Plant Powered by a Grid-assisted Renewable Energy System",
+      venue: "Applied Energy, vol. 384, article 125412 · 2025.04",
       note: "SCI · IF=12.2 · 引用 27 · 中科院一区 TOP"
+    },
+    {
+      authors: "Wang, K., Wang, J., Su, P. and Zhang, S.",
+      title: "Coordinated Reconfiguration with Energy Storage System for Load Restoration in Integrated Electric and Heating Systems",
+      venue: "Electronics, vol. 13, no. 10, article 1931 · 2024.05",
+      note: "CC BY 4.0 · DOI 10.3390/electronics13101931"
     },
     {
       authors: "Su, P., Zhou, Y. and Wu, J.",
       title: "Multi-Objective Scheduling of a Steelmaking Plant Integrated with Renewable Energy Sources and Energy Storage Systems: Balancing Costs, Emissions and Make-span",
-      venue: "Journal of Cleaner Production, vol. 14, no. 4, pp. 2709–2722 · 2023.07",
+      venue: "Journal of Cleaner Production, vol. 428, article 139350 · 2023",
       note: "SCI · IF=10.7 · 引用 66 · 中科院一区 TOP"
     },
     {
@@ -196,6 +214,18 @@ window.SITE_PROFILE = {
       title: "Optimal Scheduling of Steelmaking Process Considering Multiple Electricity Bill Components",
       venue: "IEEE Conference on Energy Internet and Energy System Integration (EI²), pp. 4287–4291 · 2023",
       note: "EI · 会议口头报告"
+    },
+    {
+      authors: "Zhou, Y., Su, P., Wu, J., Sun, W., Xu, X. and Abeysekera, M.",
+      title: "Digital Twins for Flexibility Service Provision from Industrial Energy Systems",
+      venue: "2021 IEEE 1st International Conference on Digital Twins and Parallel Intelligence (DTPI), pp. 274–277 · 2021",
+      note: "DOI 10.1109/dtpi52967.2021.9540158"
+    },
+    {
+      authors: "Su, P.",
+      title: "Planning and Scheduling of Electrified Steelmaking in Renewable-Rich Power Systems",
+      venue: "Ph.D. thesis, Cardiff University · 2025",
+      note: "ORCA eprint 179439; full text not linked because the record did not load here"
     }
   ],
 

@@ -14,8 +14,10 @@
 % - Current city. data/profile.js records only a hometown and says not to
 %   display it; the header therefore has no location.
 % - Postdoctoral advisor. A mentor line was removed from the public site.
-% - Ph.D. thesis title, department names beyond "Electrical Engineering",
-%   and honors such as "with distinction".
+% - Department names beyond "Electrical Engineering", and honors such as
+%   "with distinction". The thesis title is the Cardiff thesis confirmed
+%   by Scholar and the ORCA record (eprint 179439); that record did not
+%   load here, so the thesis is cited without a hyperlink.
 % - Papers beyond the representative list. The site says more than 10
 %   SCI/EI-indexed papers; only the five itemized papers are included.
 % - Patents beyond the four itemized ones. The site says 9 filed and 3
@@ -53,8 +55,9 @@
 
 \newcommand{\cvsectionnote}[2]{%
   \vspace{0.72em}%
-  \noindent{\bfseries\normalsize #1}\hfill{\scriptsize #2}\par\vspace{1.5pt}%
-  \hrule height 0.5pt\par\vspace{0.32em}%
+  {\bfseries\normalsize #1}\par\vspace{1.5pt}%
+  \hrule height 0.5pt\par\vspace{0.12em}%
+  {\scriptsize #2}\par\vspace{0.2em}%
 }
 
 \newcommand{\cvsub}[1]{%
@@ -125,7 +128,7 @@ hybrid energy storage and demand response, and multi-energy system coordination}
 
 \entry{Cardiff University, UK}
 {Mar.\ 2021--Jun.\ 2025}
-{Ph.D.\ in Electrical Engineering. Supervisors: Yue Zhou, Jianzhong Wu, and Meysam Qadrdan}
+{Ph.D.\ in Electrical Engineering. Thesis: Planning and scheduling of electrified steelmaking in renewable-rich power systems. Supervisors: Yue Zhou, Jianzhong Wu, and Meysam Qadrdan}
 {}
 
 \entry{Tianjin University}
@@ -139,21 +142,35 @@ hybrid energy storage and demand response, and multi-energy system coordination}
 {}
 
 \cvsectionnote{PUBLICATIONS}
-{J\,=\,JOURNAL ARTICLE,\ \ C\,=\,CONFERENCE PAPER,\ \ P\,=\,PATENT,\ \ *\,=\,CORRESPONDING AUTHOR}
+{J\,=\,JOURNAL,\ \ C\,=\,CONFERENCE,\ \ R\,=\,PREPRINT,\ \ T\,=\,THESIS,\ \ P\,=\,PATENT,\ \ *\,=\,CORRESPONDING AUTHOR}
 
 \cvsub{Journal Articles}
 
-\pub{J.3}{\textbf{P. Su}, Y. Zhou*, H. Li, H. D. Perez, and J. Wu, ``\href{https://doi.org/10.1016/j.enconman.2026.122384}{Decarbonisation pathways for a steel plant within an evolving hydrogen-driven regional energy system},'' \emph{Energy Conversion and Management}, vol.~373, Art.~no.~122384, Feb.\ 2027.}
+\pub{J.4}{\textbf{P. Su}, Y. Zhou*, H. Li, H. D. Perez, and J. Wu, ``\href{https://doi.org/10.1016/j.enconman.2026.122384}{Decarbonisation pathways for a steel plant within an evolving hydrogen-driven regional energy system},'' \emph{Energy Conversion and Management}, vol.~373, Art.~no.~122384, Feb.\ 2027.}
 
-\pub{J.2}{\textbf{P. Su}, Y. Zhou*, H. Li, H. D. Perez, and J. Wu, ``\href{https://doi.org/10.1016/j.apenergy.2025.125412}{Cost-effective scheduling of a hydrogen-based iron and steel plant powered by a grid-assisted renewable energy system},'' \emph{Applied Energy}, vol.~384, Art.~no.~125412, Apr.\ 2025.}
+\pub{J.3}{\textbf{P. Su}, Y. Zhou*, H. Li, H. D. Perez, and J. Wu, ``\href{https://doi.org/10.1016/j.apenergy.2025.125412}{Cost-effective scheduling of a hydrogen-based iron and steel plant powered by a grid-assisted renewable energy system},'' \emph{Applied Energy}, vol.~384, Art.~no.~125412, Apr.\ 2025.}
+
+\pub{J.2}{K. Wang, J. Wang, \textbf{P. Su}, and S. Zhang, ``\href{https://www.mdpi.com/2079-9292/13/10/1931/pdf}{Coordinated reconfiguration with energy storage system for load restoration in integrated electric and heating systems},'' \emph{Electronics}, vol.~13, no.~10, Art.~no.~1931, May 2024.}
 
 \pub{J.1}{\textbf{P. Su}, Y. Zhou*, and J. Wu, ``\href{https://doi.org/10.1016/j.jclepro.2023.139350}{Multi-objective scheduling of a steelmaking plant integrated with renewable energy sources and energy storage systems: Balancing costs, emissions and make-span},'' \emph{Journal of Cleaner Production}, vol.~428, Art.~no.~139350, 2023.}
 
 \cvsub{Conference Papers}
 
-\pub{C.2}{\textbf{P. Su} and Y. Zhou, ``Demand response from steelmaking process coordinated with energy storage systems,'' \emph{IEEE PES Innovative Smart Grid Technologies Europe (ISGT EUROPE)}, pp.~1--5, 2023. (Oral presentation)}
+\pub{C.4}{G. Chen, J. Zhang, \textbf{P. Su}, and H. Deng, ``Convex mean-field charging scheduling of large-scale EV populations,'' \emph{2026 11th Asia Conference on Power and Electrical Engineering (ACPEE)}, pp.~1506--1512, Apr.\ 2026.}
 
-\pub{C.1}{\textbf{P. Su} and Y. Zhou, ``Optimal scheduling of steelmaking process considering multiple electricity bill components,'' \emph{IEEE Conference on Energy Internet and Energy System Integration (EI\textsuperscript{2})}, pp.~4287--4291, 2023. (Oral presentation)}
+\pub{C.3}{\textbf{P. Su} and Y. Zhou, ``\href{https://zenodo.org/records/22208604/files/C1\%20Demand_Response_from_Steelmaking_Process_Coordinated_with_Energy_Storage_Systems\%20(2).pdf?download=1}{Demand response from steelmaking process coordinated with energy storage systems},'' \emph{IEEE PES Innovative Smart Grid Technologies Europe (ISGT EUROPE)}, pp.~1--5, 2023. (Oral presentation)}
+
+\pub{C.2}{\textbf{P. Su} and Y. Zhou, ``\href{https://zenodo.org/records/22208705/files/-C2\%20Optimal\%20Scheduling\%20of\%20Steelmaking\%20Process\%20Considering\%20Multiple\%20Electricity\%20Bill\%20Components\%20(2).pdf?download=1}{Optimal scheduling of steelmaking process considering multiple electricity bill components},'' \emph{IEEE Conference on Energy Internet and Energy System Integration (EI\textsuperscript{2})}, pp.~4287--4291, 2023. (Oral presentation)}
+
+\pub{C.1}{Y. Zhou, \textbf{P. Su}, J. Wu, W. Sun, X. Xu, and M. Abeysekera, ``Digital twins for flexibility service provision from industrial energy systems,'' \emph{2021 IEEE 1st International Conference on Digital Twins and Parallel Intelligence (DTPI)}, pp.~274--277, 2021.}
+
+\cvsub{Preprint}
+
+\pub{R.1}{G. Chen, Y. Qiu, S. Zhang, \textbf{P. Su}, H. Deng, and H. Zhang, ``\href{https://arxiv.org/pdf/2604.21259}{A convexified Eulerian framework for scalable coordination of massive DER populations},'' arXiv:2604.21259, Apr.\ 2026.}
+
+\cvsub{Thesis}
+
+\pub{T.1}{\textbf{P. Su}, ``Planning and scheduling of electrified steelmaking in renewable-rich power systems,'' Ph.D.\ thesis, Cardiff University, 2025.}
 
 \cvsub{Patents}
 
