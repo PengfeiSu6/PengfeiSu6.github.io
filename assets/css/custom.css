@@ -130,6 +130,12 @@ ul.plain-list li {
   font-size: 0.9em;
 }
 
+a.pub-link {
+  font-size: 0.9em;
+  margin-left: 0.4em;
+  white-space: nowrap;
+}
+
 /* 补充说明段落 */
 .page-note {
   color: #7a8288;
