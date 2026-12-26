@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../../assets/css/main.css">
 <link rel="stylesheet" href="../../assets/css/custom.css">
 <link rel="stylesheet" href="../../assets/css/research.css">
+<link rel="stylesheet" href="../../assets/css/research-demos.css">
 </head>
 <body data-home="../index.html">
 <!-- academicpages layout: masthead (real page links) + #main (sticky sidebar + archive) + page__footer
@@ -104,7 +105,9 @@
 </details>
 <h2 id="selected-studies">Selected studies</h2>
 <p class="page-note">Each study starts with its question and approach. Expand for the existing case-study results and figures; reported gains depend on the equipment configuration and comparison baseline.</p>
-<section class="research-study"><h3>Low-carbon steelmaking transition planning</h3><p>How should investment cost and decarbonisation be balanced? Annual investment and representative hourly operation are co-optimised to compare EAF-only and EAF+DRI pathways.</p><p class="research-citation"> Su P, Zhou Y*, Li H, Perez HD, Wu J. Decarbonisation pathways for a steel plant within an evolving hydrogen-driven regional energy system. <em>Energy Conversion and Management</em>, 2027, 373: 122384. <a href="https://doi.org/10.1016/j.enconman.2026.122384">DOI ↗</a></p><details class="research-details"><summary>Case-study results and figures</summary>
+<section class="research-study"><h3>Low-carbon steelmaking transition planning</h3><p>How should investment cost and decarbonisation be balanced? Annual investment and representative hourly operation are co-optimised to compare EAF-only and EAF+DRI pathways.</p><p class="research-citation"> Su P, Zhou Y*, Li H, Perez HD, Wu J. Decarbonisation pathways for a steel plant within an evolving hydrogen-driven regional energy system. <em>Energy Conversion and Management</em>, 2027, 373: 122384. <a href="https://doi.org/10.1016/j.enconman.2026.122384">DOI ↗</a></p>
+<div class="research-demo" id="demo-transition" data-research-demo="transition"><noscript><p>Enable JavaScript to view the interactive model illustration.</p></noscript></div>
+<details class="research-details"><summary>Case-study results and figures</summary>
 
 
 <p>Annual investment decisions and representative hourly operation are co-optimised under regional energy constraints, with a GDP formulation linking investment and operation and joint clustering yielding eight representative scenarios. Pathway choice balances cost against emissions: relative to the EAF-only route, EAF+DRI raises the discounted total cost by 18.1% while cutting cumulative operational emissions by 41.0%. A further 30% reduction in hydrogen prices from 2033 advances full-H<sub>2</sub> adoption from 2048 to 2040.</p>
@@ -123,7 +126,9 @@
 
 </details>
 </section>
-<section class="research-study"><h3>Multi-objective EAF scheduling</h3><p>How can production time, electricity cost and indirect emissions be balanced? An extended RTN and multi-objective optimisation assess scheduling with renewable generation and battery storage.</p><p class="research-citation"> Su P, Zhou Y*, Wu J. Multi-objective scheduling of a steelmaking plant integrated with renewable energy sources and energy storage systems: Balancing costs, emissions and make-span. <em>Journal of Cleaner Production</em>, 2023, 428: 139350. <a href="https://doi.org/10.1016/j.jclepro.2023.139350">DOI ↗</a></p><details class="research-details"><summary>Case-study results and figures</summary>
+<section class="research-study"><h3>Multi-objective EAF scheduling</h3><p>How can production time, electricity cost and indirect emissions be balanced? An extended RTN and multi-objective optimisation assess scheduling with renewable generation and battery storage.</p><p class="research-citation"> Su P, Zhou Y*, Wu J. Multi-objective scheduling of a steelmaking plant integrated with renewable energy sources and energy storage systems: Balancing costs, emissions and make-span. <em>Journal of Cleaner Production</em>, 2023, 428: 139350. <a href="https://doi.org/10.1016/j.jclepro.2023.139350">DOI ↗</a></p>
+<div class="research-demo" id="demo-scheduling" data-research-demo="scheduling"><noscript><p>Enable JavaScript to view the interactive model illustration.</p></noscript></div>
+<details class="research-details"><summary>Case-study results and figures</summary>
 
 
 <p>An extended resource&ndash;task network (RTN) is built for the EAF&ndash;AOD&ndash;LF&ndash;CC route, integrating production, electricity-use and indirect-emission constraints, and a normal boundary intersection (NBI) method generates the cost&ndash;makespan Pareto set. In a case with 10 MW PV, 10 MW wind and 5 MW / 20 MWh battery storage, a 1430 min joint schedule reduces electricity and emission costs by 68.5% and indirect emissions by 83.5% relative to a fixed 785 min schedule. Longer makespans unlock flexibility, and storage reduces costs further.</p>
@@ -142,7 +147,9 @@
 
 </details>
 </section>
-<section class="research-study"><h3>Hydrogen-based steelmaking coordination</h3><p>How can operating economics improve with existing equipment? Separate RTN models of electrolysis, hydrogen storage, direct reduction and EAF operation are integrated through boundary dependency constraints.</p><p class="research-citation"> Su P, Zhou Y*, Li H, Perez HD, Wu J. Cost-effective scheduling of a hydrogen-based iron and steel plant powered by a grid-assisted renewable energy system. <em>Applied Energy</em>, 2025, 384: 125412. <a href="https://doi.org/10.1016/j.apenergy.2025.125412">DOI ↗</a></p><details class="research-details"><summary>Case-study results and figures</summary>
+<section class="research-study"><h3>Hydrogen-based steelmaking coordination</h3><p>How can operating economics improve with existing equipment? Separate RTN models of electrolysis, hydrogen storage, direct reduction and EAF operation are integrated through boundary dependency constraints.</p><p class="research-citation"> Su P, Zhou Y*, Li H, Perez HD, Wu J. Cost-effective scheduling of a hydrogen-based iron and steel plant powered by a grid-assisted renewable energy system. <em>Applied Energy</em>, 2025, 384: 125412. <a href="https://doi.org/10.1016/j.apenergy.2025.125412">DOI ↗</a></p>
+<div class="research-demo" id="demo-hydrogen" data-research-demo="hydrogen"><noscript><p>Enable JavaScript to view the interactive model illustration.</p></noscript></div>
+<details class="research-details"><summary>Case-study results and figures</summary>
 
 
 <p>Electrolysis, hydrogen storage, direct reduction and EAF operations are modelled together, with RTN and boundary-dependence constraints ensuring the feasibility of a six-batch production schedule. Electrolyser power adjustment complements EAF batch shifting, while the hydrogen tank buffers day-ahead price and wind variability. Under the cost-minimising schedule, total operating cost falls from 533.8 k&pound; to 221.1 k&pound; (58.58%), including power purchases, curtailment penalties and indirect emissions.</p>
@@ -198,6 +205,7 @@
 </div>
 <script src="../../data/profile.js"></script>
 <script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/research-demos.js"></script>
 <script src="../../assets/js/main.min.js"></script>
 </body>
 </html>
