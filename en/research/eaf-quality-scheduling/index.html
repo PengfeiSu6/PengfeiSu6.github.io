@@ -2,8 +2,8 @@
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<title>Electric arc furnace scheduling with steel quality constraints | Pengfei Su</title>
-<meta name="description" content="How a neural surrogate and a resource–task network schedule electric arc furnaces under day-ahead prices while limiting tapping temperature, carbon and phosphorus.">
+<title>Electric arc furnace scheduling, steel quality and electricity costs | Pengfei Su</title>
+<meta name="description" content="How does joint scheduling of EAF power, oxygen and materials affect electricity costs at the same furnace occupancy? Results from 200 matched scenarios in Shandong.">
 <meta name="author" content="Pengfei Su">
 <link rel="canonical" href="https://pengfeisu6.github.io/en/research/eaf-quality-scheduling/">
 <link rel="alternate" hreflang="zh-CN" href="https://pengfeisu6.github.io/research/eaf-quality-scheduling/">
@@ -11,9 +11,11 @@
 <link rel="alternate" hreflang="x-default" href="https://pengfeisu6.github.io/en/research/eaf-quality-scheduling/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Pengfei Su">
-<meta property="og:title" content="How can electric arc furnaces respond to electricity prices while meeting steel quality limits?">
-<meta property="og:description" content="How a neural surrogate and a resource–task network schedule electric arc furnaces under day-ahead prices while limiting tapping temperature, carbon and phosphorus.">
+<meta property="og:title" content="How can steel mills cut electricity costs while meeting steel quality limits?">
+<meta property="og:description" content="How does joint scheduling of EAF power, oxygen and materials affect electricity costs at the same furnace occupancy? Results from 200 matched scenarios in Shandong.">
 <meta property="og:url" content="https://pengfeisu6.github.io/en/research/eaf-quality-scheduling/">
+<meta property="og:image" content="https://pengfeisu6.github.io/assets/images/research/ecm-122548/plant-furnace-en.png">
+<meta property="og:image:alt" content="The EAF surrogate links operating inputs to the plant RTN. Melting duration sets equipment occupancy in green. Quality limits govern release to the next stage in purple.">
 <meta property="og:locale" content="en_US">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script type="application/ld+json">
@@ -25,8 +27,16 @@
       "@id": "https://pengfeisu6.github.io/en/research/eaf-quality-scheduling/#overview",
       "url": "https://pengfeisu6.github.io/en/research/eaf-quality-scheduling/",
       "mainEntityOfPage": "https://pengfeisu6.github.io/en/research/eaf-quality-scheduling/",
-      "headline": "How can electric arc furnaces respond to electricity prices while meeting steel quality limits?",
-      "description": "How a neural surrogate and a resource–task network schedule electric arc furnaces under day-ahead prices while limiting tapping temperature, carbon and phosphorus.",
+      "headline": "How can steel mills cut electricity costs while meeting steel quality limits?",
+      "alternativeHeadline": "Optimizing plant schedules and electric arc furnace operating decisions together",
+      "image": [
+        "https://pengfeisu6.github.io/assets/images/research/ecm-122548/plant-furnace-en.png",
+        "https://pengfeisu6.github.io/assets/images/research/ecm-122548/surrogate.png",
+        "https://pengfeisu6.github.io/assets/images/research/ecm-122548/electricity-cost.png",
+        "https://pengfeisu6.github.io/assets/images/research/ecm-122548/outlet-quality.png",
+        "https://pengfeisu6.github.io/assets/images/research/ecm-122548/furnace-time.png"
+      ],
+      "description": "How does joint scheduling of EAF power, oxygen and materials affect electricity costs at the same furnace occupancy? Results from 200 matched scenarios in Shandong.",
       "inLanguage": "en",
       "author": {
         "@type": "Person",
@@ -173,58 +183,89 @@
 <article id="content" tabindex="-1">
 <header>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Pengfei Su</a> <span>/</span> <a href="../">Research</a> <span>/</span> Paper overview</nav>
-  <h1>How can electric arc furnaces respond to electricity prices while meeting steel quality limits?</h1>
-  <p class="lead">Schedule each heat together with its arc power, oxygen flows, carbon injection and slag addition. The scheduler can then check whether the steel will reach the required tapping temperature and composition within the time reserved for the furnace.</p>
-  <p>Su and colleagues compared the optimized schedules with a baseline that used fixed input ratios. Across four production scales, median savings on electricity for the whole steelmaking route ranged from <strong>11.04% to 16.51%</strong>. These estimates come from mechanistic simulations and await validation at a steel plant.</p>
+  <h1>How can steel mills cut electricity costs while meeting steel quality limits?<span>Optimizing plant schedules and electric arc furnace operating decisions together</span></h1>
+  <p class="lead">Day-ahead electricity prices change by the hour. A steel mill can move demand into cheaper hours by adjusting when a heat starts and how much arc power it uses. Whether higher power lets the operator tap the steel sooner also depends on oxygen supply, carbon injection and slag addition.</p>
+  <p>How should a mill schedule each production stage and operate each heat to meet tapping requirements, allow enough time for melting and lower its electricity bill?</p>
+  <p>Researchers from Great Bay University, Tsinghua Shenzhen International Graduate School and Tianjin University embedded an electric arc furnace (EAF) surrogate in a plant scheduling model. <strong>The model uses the same inputs to predict steel quality and melting time. Both predictions constrain the production schedule.</strong></p>
   <p class="source"><em>Energy Conversion and Management</em> · 374 (2027) · 122548</p>
   <nav class="actions" aria-label="Read the paper"><a class="pdf" href="../../../papers/1-s2.0-S0196890426015177-main.pdf">PDF <span>↗</span></a><a href="https://doi.org/10.1016/j.enconman.2026.122548">DOI</a><a href="#citation">Cite paper</a><a href="../../../research/eaf-quality-scheduling/" hreflang="zh-CN" lang="zh-CN">中文解读</a></nav>
 </header>
 
-<section id="results">
-  <h2>Why did electricity costs fall?</h2>
-  <p>Moving more melting work into cheaper hours lowers the average price paid for electricity. Adjusting how the furnace runs can also change the melting time and the total electricity consumed. A reference day with 12 heats illustrates both effects.</p>
-  <figure class="comparison">
-    <figcaption>Share of daily furnace electricity used in low-price hours</figcaption>
-    <p>12-heat reference day · Low-price interval from 09:00 to 13:00</p>
-    <div class="bar-row"><span>Baseline</span><span class="track" aria-hidden="true"><i style="width:41.51%"></i></span><b>41.51%</b></div>
-    <div class="bar-row proposed"><span>Optimized</span><span class="track" aria-hidden="true"><i style="width:73.60%"></i></span><b>73.60%</b></div>
-    <div class="scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
-    <p class="figure-note">That day, electricity use across the full route fell from <strong>429.54 MWh</strong> to <strong>398.52 MWh</strong>, a reduction of <strong>7.22%</strong>. <a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=13">Figure 10</a></p>
+<section id="background">
+  <h2>Why do furnace reactions matter for plant scheduling?</h2>
+  <p>When steel is ready to tap determines when refining can begin and when the furnace becomes available for the next heat. A resource–task network (RTN) represents equipment and materials as resources, and processing and transfers as tasks. It coordinates the sequence of operations, equipment availability and material balances.</p>
+  <figure class="study-figure" id="fig-1">
+    <a class="full-image" href="../../../assets/images/research/ecm-122548/plant-furnace-en.png" aria-label="View full size · How plant scheduling and furnace operation interact">
+      <img src="../../../assets/images/research/ecm-122548/plant-furnace-en.png" width="2250" height="1025" alt="The EAF surrogate links operating inputs to the plant RTN. Melting duration sets equipment occupancy in green. Quality limits govern release to the next stage in purple." loading="eager" decoding="async">
+    </a>
+    <figcaption><span><b>Figure 1.</b> How plant scheduling and furnace operation interact</span><a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=3">Paper, Fig. 1</a></figcaption>
   </figure>
-  <p>The study paired 50 day-ahead price profiles with production schedules of 4, 8, 12 and 24 heats, yielding 200 matched scenarios. For each scenario with a positive baseline electricity cost, the authors calculated the percentage saved on route electricity costs. The four scale-specific medians ranged from 11.04% to 16.51%. <a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=11">Section 4.3.1</a></p>
+  <p>Figure 1 shows the plant schedule above the furnace process model. Some RTN formulations fix the ratios of oxygen and material inputs to arc power and infer melting time from a preset electricity requirement. Two effects can then escape the scheduler.</p>
+  <h3>Raising arc power can push the tapping temperature too high</h3>
+  <p>Arc power, oxygen supply, carbon injection and slag addition affect the heat balance, decarburization and phosphorus removal. If oxygen and carbon inputs rise in proportion to arc power during cheap hours, the arc and oxidation reactions may both deliver more heat. The steel can then exceed its upper temperature limit.</p>
+  <h3>An electricity budget can overstate how long a heat needs</h3>
+  <p>When oxidation releases more heat than expected, melting requires less electricity. Dividing the preset electricity requirement by arc power can then reserve more furnace time than needed, leaving fewer slots for later heats.</p>
 </section>
 
 <section id="method">
-  <h2>How do steel quality constraints enter day-ahead scheduling?</h2>
-  <p>An electric arc furnace (EAF) can provide industrial demand response by shifting start times and adjusting power. Yet two heats using the same amount of electricity can reach different temperatures and compositions if the operator changes the oxygen and carbon inputs. An energy budget alone cannot tell the scheduler when to tap the steel.</p>
-  <ol class="steps">
-    <li><strong>Predict what happens in each heat.</strong> A neural network surrogate with rectified linear units (ReLUs) learns from mechanistic simulations. It takes arc power, lance oxygen flow, post-combustion oxygen flow, carbon injection rate and slag addition rate as inputs. It predicts tapping temperature, endpoint carbon and phosphorus contents, and melting duration.</li>
-    <li><strong>Schedule production with the predictions.</strong> An exact mixed-integer linear representation of the trained network fits inside a resource–task network (RTN). The model includes margins for quality prediction errors and melting time, reserving equipment in 15-minute slots over 24 hours.</li>
-    <li><strong>Check the schedule heat by heat.</strong> A mixed-integer linear program (MILP) coordinates the EAF, argon oxygen decarburization, ladle furnace and continuous casting stages. The authors run the chosen inputs through the mechanistic model again to check temperature, composition and melting time.</li>
-  </ol>
-  <p class="footnote"><a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=6">Surrogate formulation in Figure 2</a> · <a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=7">Operating ranges in Table 1</a></p>
+  <h2>How can furnace responses constrain the schedule?</h2>
+  <p>A mechanistic model captures the furnace reactions, but repeatedly solving its nonlinear equations during scheduling is costly. A simulation run only after scheduling can reveal a quality violation or a timing error too late to guide the original decision.</p>
+  <p>The team developed a neural network surrogate from 10,000 mechanistic simulations. They converted the trained network with rectified linear units (ReLUs) into equivalent mixed-integer linear constraints and embedded them in the RTN. The resulting mixed-integer linear program (MILP) jointly selects task start and transfer times and five inputs for each heat. These are arc power, lance oxygen flow, post-combustion oxygen flow, carbon injection rate and slag addition rate.</p>
+  <figure class="study-figure" id="fig-2">
+    <a class="full-image" href="../../../assets/images/research/ecm-122548/surrogate.png" aria-label="View full size · Building the EAF surrogate and embedding it in the scheduling model">
+      <img src="../../../assets/images/research/ecm-122548/surrogate.png" width="2600" height="1002" alt="Mechanistic input–response data train a ReLU network. Mixed-integer linear constraints encode the trained network inside the plant scheduler." loading="lazy" decoding="async">
+    </a>
+    <figcaption><span><b>Figure 2.</b> Building the EAF surrogate and embedding it in the scheduling model</span><a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=6">Paper, Fig. 2</a></figcaption>
+  </figure>
+  <h3>Screen operating decisions against temperature and composition limits</h3>
+  <p>The purple path in <a href="#fig-1">Figure 1</a> shows the quality checks. The surrogate predicts tapping temperature and endpoint carbon and phosphorus contents from the five inputs. The scheduler tightens the permitted ranges to account for prediction errors and rules out any combination that violates a limit.</p>
+  <h3>Reserve furnace time from the same operating decisions</h3>
+  <p>The green path in <a href="#fig-1">Figure 1</a> links melting duration to equipment occupancy. The scheduler adds a margin to the predicted melting time and rounds up to the next 15-minute interval. This sets the minimum furnace reservation and affects when the steel can move downstream and the next heat can start.</p>
 </section>
 
-<section id="quality">
-  <h2>Did both schedules meet the quality limits for the same heat?</h2>
-  <p>Yes. For heat H12, both the empirical baseline and the jointly optimized schedule met all three outlet-quality limits. The optimized heat reached its endpoint in 41.17 minutes, 8.38 minutes earlier than the baseline.</p>
+<section id="results">
+  <h2>How much did electricity costs fall in simulation, and did the steel meet the limits?</h2>
+  <p>The team paired 50 day-ahead price profiles from the Shandong electricity market with four production scales of 4, 8, 12 and 24 heats. They checked each heat in the 200 matched scenarios with an 85-tonne EAF simulator. The following three schedules faced the same price and output requirements and had to satisfy the same outlet-quality constraints.</p>
   <table>
-    <caption>Mechanistic evaluation of heat H12 against the case study limits</caption>
-    <thead><tr><th scope="col">Measure</th><th scope="col">Baseline</th><th scope="col">Optimized</th><th scope="col">Limits</th></tr></thead>
+    <caption>How the three schedules represent melting time and furnace inputs</caption>
+    <thead><tr><th scope="col">Schedule</th><th scope="col">Melting time</th><th scope="col">Oxygen and materials</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Tapping temperature (°C)</th><td>1665.06</td><td>1665.06</td><td>1650–1700</td></tr>
-      <tr><th scope="row">Endpoint carbon (%)</th><td>0.0648</td><td>0.0786</td><td>0.05–0.11</td></tr>
-      <tr><th scope="row">Endpoint phosphorus (%)</th><td>0.0089</td><td>0.0150</td><td>0–0.035</td></tr>
-      <tr><th scope="row">Melting time (min)</th><td>49.55</td><td>41.17</td><td>—</td></tr>
+      <tr><th scope="row">Empirical</th><td>Preset electricity requirement divided by arc power</td><td>Fixed input ratios</td></tr>
+      <tr><th scope="row">Empirical-Cal</th><td>Surrogate prediction</td><td>Same fixed ratios</td></tr>
+      <tr><th scope="row">Proposed</th><td>Surrogate prediction</td><td>Optimized with arc power and task timing</td></tr>
     </tbody>
   </table>
-  <p class="footnote">Values from <a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=8">Table 2</a> and the <a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=11">discussion of Figure 6</a>. Other steel grades may require different limits.</p>
+  <h3 id="cost">Joint control reduced costs even with the same furnace reservation</h3>
+  <p>Figure 3 compares electricity costs across the steelmaking route at each production scale. Relative to Empirical, the four scale-specific median savings for Proposed ranged from <strong>11.04% to 16.51%</strong>. Empirical-Cal and Proposed both reserved 45 minutes per heat in all 200 scenarios. With Empirical-Cal as the baseline, the median paired savings for Proposed still ranged from <strong>6.80% to 7.14%</strong>.</p>
+  <figure class="study-figure" id="fig-3">
+    <a class="full-image" href="../../../assets/images/research/ecm-122548/electricity-cost.png" aria-label="View full size · Electricity costs across the steelmaking route at four production scales">
+      <img src="../../../assets/images/research/ecm-122548/electricity-cost.png" width="1800" height="1172" alt="Electricity cost distributions for 4, 8, 12 and 24 heats. Proposed has the lowest median cost at every production scale." loading="lazy" decoding="async">
+    </a>
+    <figcaption><span><b>Figure 3.</b> Electricity costs across the steelmaking route at four production scales</span><a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=12">Paper, Fig. 9</a></figcaption>
+  </figure>
+  <p>The second comparison isolates the value of adjusting power, oxygen and material inputs together while holding furnace reservations constant. Each comparison includes only cases with a positive electricity cost for its own baseline. The researchers calculated median paired savings separately at each production scale. <strong>The two ranges cannot be added.</strong> <a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=11">Section 4.3.1</a></p>
+  <h3 id="quality">Explicit constraints kept temperature and composition within limits</h3>
+  <p>Figure 4 compares tapping temperature and endpoint carbon and phosphorus contents. Removing the quality constraints from Empirical (NoQC) pushed the median temperature above the 1700 °C limit. Median carbon content also slightly exceeded its upper bound. With the constraints in place, both Empirical and Proposed met all three limits in the mechanistic evaluation.</p>
+  <figure class="study-figure" id="fig-4">
+    <a class="full-image" href="../../../assets/images/research/ecm-122548/outlet-quality.png" aria-label="View full size · Tapping temperature and endpoint carbon and phosphorus by schedule">
+      <img src="../../../assets/images/research/ecm-122548/outlet-quality.png" width="1800" height="2218" alt="Median temperature and carbon exceed the limits in NoQC. Under Empirical and Proposed all three indicators fall inside the green acceptance bands." loading="lazy" decoding="async">
+    </a>
+    <figcaption><span><b>Figure 4.</b> Tapping temperature and endpoint carbon and phosphorus by schedule</span><a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=9">Paper, Fig. 5</a></figcaption>
+  </figure>
+  <h3 id="time">Furnace reservations tracked melting times more closely</h3>
+  <p>Figure 5 compares the time reserved for each of 12 heats with its simulated melting duration. The mean difference, measured as reserved time minus simulated time, fell from <strong>35.58 minutes</strong> under Empirical to <strong>2.29 minutes</strong> under Proposed. Heats 5 and 11 still overran their reservations by 0.61 and 0.41 minutes, respectively.</p>
+  <figure class="study-figure" id="fig-5">
+    <a class="full-image" href="../../../assets/images/research/ecm-122548/furnace-time.png" aria-label="View full size · Reserved furnace time and simulated melting duration for 12 heats">
+      <img src="../../../assets/images/research/ecm-122548/furnace-time.png" width="1800" height="1610" alt="Schedules for two electric arc furnaces. Proposed narrows the mean gap between reserved and simulated time, with small overruns for heats 5 and 11." loading="lazy" decoding="async">
+    </a>
+    <figcaption><span><b>Figure 5.</b> Reserved furnace time and simulated melting duration for 12 heats</span><a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=12">Paper, Fig. 8</a></figcaption>
+  </figure>
 </section>
 
 <section id="limits">
-  <h2>Would the results carry over to a working steel plant?</h2>
-  <p>The study used a deterministic simulator with 85 tonnes of steel per heat, a fixed charge recipe and fixed initial conditions. Independent validation against furnace-specific measurements remains open. The quality checks cover the EAF outlet. The study does not establish final product quality or total plant operating costs.</p>
-  <p>Timing also matters. In the 12-heat example, the optimized schedule reserved 45 minutes for each heat. The mechanistic model showed that H5 and H11 overran those windows by 0.61 and 0.41 minutes. Plant deployment would require furnace-specific calibration and a check of the time margins. <a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=14">Section 5.2</a></p>
+  <h2>How can a steel mill use this flexibility for demand response?</h2>
+  <p>Operators can use the predicted effects of oxygen and material inputs on steel temperature and composition to determine which power settings meet tapping requirements. Schedulers can use the corresponding melting times and error margins to reserve the furnace. Together, these decisions show how much work can move to cheaper hours while respecting the sequence of plant operations.</p>
+  <p class="boundary"><strong>Scope of the results.</strong> The savings refer to route electricity costs in simulations with a fixed charge recipe. Independent validation against measurements from a specific furnace is still needed. Plant use would require calibration of the model and time margins for local operating conditions. <a href="../../../papers/1-s2.0-S0196890426015177-main.pdf#page=14">Section 5.2</a></p>
 </section>
 
 <section id="citation">
@@ -248,10 +289,13 @@
 </article>
 <nav class="contents" aria-label="On this page">
     <strong>On this page</strong>
-    <a href="#results">Electricity costs</a>
+    <a href="#background">Furnace reactions</a>
     <a href="#method">Scheduling model</a>
-    <a href="#quality">One heat in detail</a>
-    <a href="#limits">Limitations</a>
+    <a href="#results">Study design</a>
+    <a href="#cost">Electricity costs</a>
+    <a href="#quality">Steel quality</a>
+    <a href="#time">Furnace time</a>
+    <a href="#limits">Demand response</a>
     <a href="#citation">Cite this paper</a>
 </nav>
 </main>

@@ -39,7 +39,7 @@
 .eaf-layout section { margin-top: 1.85rem; padding-top: 1.7rem; border-top: 1px solid var(--rule); scroll-margin-top: 1.1rem; }
 .eaf-layout p { margin: 0 0 1em; text-wrap: pretty; }
 .eaf-layout .lead { font-size: 1.08em; color: var(--ink); }
-.eaf-layout .lead + p strong { white-space: nowrap; color: var(--teal); }
+.eaf-layout header p strong { color: var(--teal); }
 .eaf-layout .source { margin: 1.4em 0 .9em; }
 .eaf-layout .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85em 1.45em; font-size: .85em; font-weight: 600; }
 .eaf-layout .actions .pdf { background: var(--teal); color: #fff; padding: .48em 1em; border-radius: 3px; text-decoration: none; }
@@ -49,38 +49,61 @@
 .eaf-layout .contents strong { color: var(--ink); }
 .eaf-layout .contents a { display: block; margin-top: 1em; color: var(--muted); }
 .eaf-layout .contents a:hover { color: var(--teal); text-decoration: underline; }
-.eaf-layout .steps { padding-left: 1.4em; margin: 0 0 1em; }
-.eaf-layout .steps li { padding-left: .35em; margin-bottom: .95em; }
-.eaf-layout .steps li::marker { color: var(--teal); font-weight: 700; }
-.eaf-layout .comparison {
-  --label: 6em;
-  --number: 4.3em;
+.eaf-layout h1 span {
   display: block;
-  padding: 1.2em 1.4em;
-  margin: 1.35em 0;
-  background: #f3f7f7;
-  border-top: 2px solid var(--teal);
-  border-radius: 0;
-  font-variant-numeric: tabular-nums;
+  margin-top: .6em;
+  font-size: .59em;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.45;
+  color: var(--teal);
 }
-.eaf-layout .comparison figcaption { margin: 0; font: inherit; font-weight: 700; line-height: 1.45; color: var(--ink); }
-.eaf-layout .comparison p { margin: .3em 0 1.2em; font-size: .84em; color: var(--muted); }
-.eaf-layout .bar-row { display: grid; grid-template-columns: var(--label) minmax(0,1fr) var(--number); align-items: center; font-size: .88em; margin: .6em 0; }
-.eaf-layout .track { height: .85em; background: #e0e8e9; }
-.eaf-layout .track i { display: block; height: 100%; background: #708797; }
-.eaf-layout .bar-row b { text-align: right; }
-.eaf-layout .proposed { color: var(--teal); }
-.eaf-layout .proposed i { background: var(--teal); }
-.eaf-layout .scale { display: flex; margin: -.25em var(--number) 0 var(--label); font-size: .88em; justify-content: space-between; color: var(--muted); }
-.eaf-layout .scale span { font-size: .82em; }
-.eaf-layout .comparison p.figure-note { border-top: 1px solid var(--rule); padding-top: 1em; margin: 1.15em 0 0; }
-.eaf-layout table { display: table; width: 100%; margin: 1.5em 0 .7em; border-collapse: collapse; font-size: .86em; font-variant-numeric: tabular-nums; }
+.eaf-layout h3 {
+  color: var(--ink);
+  font-size: 1.11em;
+  line-height: 1.47;
+  margin: 1.6em 0 .45em;
+  text-wrap: pretty;
+  scroll-margin-top: 1rem;
+}
+.eaf-layout .study-figure {
+  display: block;
+  margin: 1.5rem 0;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  scroll-margin-top: 1.3rem;
+}
+.eaf-layout .full-image { display: block; padding: .65em; background: white; cursor: zoom-in; }
+.eaf-layout .full-image:focus-visible { outline-offset: -3px; }
+.eaf-layout .full-image img { display: block; margin: 0 auto; width: 100%; max-height: 36rem; height: auto; object-fit: contain; border-radius: 0; }
+.eaf-layout .study-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3em 1em;
+  padding: .75em 1em;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: .83em;
+  line-height: 1.5;
+  background: #f5f8f8;
+}
+.eaf-layout .study-figure figcaption b { margin-right: .4em; color: var(--teal); white-space: nowrap; }
+.eaf-layout .study-figure figcaption a { white-space: nowrap; }
+.eaf-layout .boundary { padding: .85em 1em; background: #f3f7f7; border-left: 3px solid var(--teal); font-size: .92em; }
+.eaf-layout #results h3 + p strong { white-space: nowrap; color: var(--teal); }
+.eaf-layout table { display: table; width: 100%; margin: 1.25em 0 .7em; border-collapse: collapse; font-size: .9em; }
 .eaf-layout caption { text-align: left; color: var(--ink); font-weight: bold; margin-bottom: .55em; }
-.eaf-layout th, .eaf-layout td { padding: .7em .5em; border: 0; border-bottom: 1px solid var(--rule); text-align: right; line-height: 1.45; }
-.eaf-layout th:first-child { text-align: left; }
+.eaf-layout th, .eaf-layout td { padding: .85em .68em; border: 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; line-height: 1.45; }
+.eaf-layout th:first-child { width: 27%; }
+.eaf-layout th:nth-child(2) { width: 35%; }
 .eaf-layout thead th { background: #eef4f4; color: var(--ink); }
-.eaf-layout tbody th { font-weight: 500; }
-.eaf-layout td:nth-child(3) { color: var(--teal); font-weight: 700; }
+.eaf-layout tbody th { color: var(--teal); font-weight: 600; }
+.eaf-layout tbody small { display: block; color: var(--muted); font-weight: 400; font-size: .87em; }
+
 .eaf-layout #citation { overflow-wrap: anywhere; font-size: .92em; }
 .eaf-layout #citation details { margin-bottom: 1.25em; }
 .eaf-layout #citation summary { color: var(--teal); cursor: pointer; font-weight: bold; }
@@ -95,15 +118,22 @@
   .eaf-layout h1 { font-size: 1.65rem; }
   .eaf-layout h2 { font-size: 1.32rem; }
   .eaf-layout .actions { gap: .8em 1em; }
-  .eaf-layout .comparison { padding: 1em; --label: 5.4em; --number: 4em; }
-  .eaf-layout table { font-size: clamp(12px, 3.4vw, 14px); }
-  .eaf-layout th, .eaf-layout td { padding: .7em .22em; }
+  .eaf-layout h1 span { font-size: .68em; }
+  .eaf-layout h1:lang(zh-CN) { font-size: min(1.65rem,6.28vw); }
+  .eaf-layout table { font-size: clamp(12px, 3.5vw, 14px); }
+  .eaf-layout th, .eaf-layout td { padding: .72em .32em; hyphens: auto; }
   .eaf-layout th:first-child { max-width: 7em; overflow-wrap: anywhere; }
 }
 @media print {
   #main.eaf-layout { display: block; padding: 0; }
   .eaf-layout .contents, .eaf-layout .actions, .eaf-layout details { display: none; }
   .eaf-layout figure, .eaf-layout table { break-inside: avoid; }
+  .eaf-layout h2, .eaf-layout h3 { break-after: avoid; }
+  .eaf-layout .full-image img { max-height: 88mm; }
+  body { padding-bottom: 0; }
+  .eaf-layout article { font-size: 10.5pt; }
+  .eaf-layout .study-figure { margin: 1em 0; }
+  .eaf-layout .crumbs, .masthead, .page__footer { display: none; }
 }
 
 /* Provide a wrapping menu when the theme's JavaScript is unavailable. */

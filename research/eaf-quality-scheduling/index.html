@@ -2,8 +2,8 @@
 <html lang="zh-CN" class="no-js">
 <head>
 <meta charset="utf-8">
-<title>电弧炉电价响应调度与出钢质量约束 | 苏鹏飞</title>
-<meta name="description" content="电弧炉如何响应日前电价并满足出钢温度、终点碳磷含量约束？通过神经网络代理模型和资源–任务网络，解读 200 个配对场景的电费结果与适用范围。">
+<title>电弧炉出钢质量与用电成本如何兼顾？钢厂排产与工艺参数协同优化 | 苏鹏飞</title>
+<meta name="description" content="钢厂如何响应日前电价、兼顾出钢质量与用电成本？用山东电力市场 200 组配对算例，解读电弧炉功率、供氧和用料如何影响占炉时间与全流程电费。">
 <meta name="author" content="苏鹏飞">
 <link rel="canonical" href="https://pengfeisu6.github.io/research/eaf-quality-scheduling/">
 <link rel="alternate" hreflang="zh-CN" href="https://pengfeisu6.github.io/research/eaf-quality-scheduling/">
@@ -11,9 +11,11 @@
 <link rel="alternate" hreflang="x-default" href="https://pengfeisu6.github.io/en/research/eaf-quality-scheduling/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="苏鹏飞">
-<meta property="og:title" content="电弧炉如何按电价排产，同时满足出钢质量约束？">
-<meta property="og:description" content="电弧炉如何响应日前电价并满足出钢温度、终点碳磷含量约束？通过神经网络代理模型和资源–任务网络，解读 200 个配对场景的电费结果与适用范围。">
+<meta property="og:title" content="出钢质量与用电成本如何兼顾？">
+<meta property="og:description" content="钢厂如何响应日前电价、兼顾出钢质量与用电成本？用山东电力市场 200 组配对算例，解读电弧炉功率、供氧和用料如何影响占炉时间与全流程电费。">
 <meta property="og:url" content="https://pengfeisu6.github.io/research/eaf-quality-scheduling/">
+<meta property="og:image" content="https://pengfeisu6.github.io/assets/images/research/ecm-122548/plant-furnace.png">
+<meta property="og:image:alt" content="厂级 RTN 与电弧炉代理模型通过两条路径联立，绿色表示熔炼时长约束设备占用，紫色表示出钢质量约束工序放行。">
 <meta property="og:locale" content="zh_CN">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script type="application/ld+json">
@@ -25,8 +27,16 @@
       "@id": "https://pengfeisu6.github.io/research/eaf-quality-scheduling/#overview",
       "url": "https://pengfeisu6.github.io/research/eaf-quality-scheduling/",
       "mainEntityOfPage": "https://pengfeisu6.github.io/research/eaf-quality-scheduling/",
-      "headline": "电弧炉如何按电价排产，同时满足出钢质量约束？",
-      "description": "电弧炉如何响应日前电价并满足出钢温度、终点碳磷含量约束？通过神经网络代理模型和资源–任务网络，解读 200 个配对场景的电费结果与适用范围。",
+      "headline": "出钢质量与用电成本如何兼顾？",
+      "alternativeHeadline": "钢厂排产与电弧炉工艺参数协同优化",
+      "image": [
+        "https://pengfeisu6.github.io/assets/images/research/ecm-122548/plant-furnace.png",
+        "https://pengfeisu6.github.io/assets/images/research/ecm-122548/surrogate.png",
+        "https://pengfeisu6.github.io/assets/images/research/ecm-122548/electricity-cost.png",
+        "https://pengfeisu6.github.io/assets/images/research/ecm-122548/outlet-quality.png",
+        "https://pengfeisu6.github.io/assets/images/research/ecm-122548/furnace-time.png"
+      ],
+      "description": "钢厂如何响应日前电价、兼顾出钢质量与用电成本？用山东电力市场 200 组配对算例，解读电弧炉功率、供氧和用料如何影响占炉时间与全流程电费。",
       "inLanguage": "zh-CN",
       "author": {
         "@type": "Person",
@@ -173,58 +183,89 @@
 <article id="content" tabindex="-1">
 <header>
   <nav class="crumbs" aria-label="页面路径"><a href="../../">苏鹏飞</a> <span>/</span> <a href="../">研究方向</a> <span>/</span> 论文解读</nav>
-  <h1>电弧炉如何按电价排产，同时满足出钢质量约束？</h1>
-  <p class="lead">钢厂可以把更多熔炼任务移到低电价时段。要让钢水按时达标，还要同时优化每炉的开工时间、电弧功率、供氧、喷碳和加渣量。</p>
-  <p>苏鹏飞等人将这一方案与固定投入比例的经验基准逐一对比。在四种生产规模下，全流程电费节省率的中位数为 <strong>11.04%–16.51%</strong>。研究用机理模型复核了排程，电费节省幅度尚待钢厂现场验证。</p>
+  <h1>出钢质量与用电成本如何兼顾？<span>钢厂排产与电弧炉工艺参数协同优化</span></h1>
+  <p class="lead">日前电价逐时变化，钢厂可以调整开炉时刻和电弧功率，把用电移到低价时段。但提高功率后，一炉钢能否提前达到出钢要求，还取决于供氧、喷碳和加渣如何配合。</p>
+  <p>钢厂怎样安排各工序的开工时刻和每炉的操作参数，既满足出钢要求、留足熔炼时间，又降低电费？</p>
+  <p>大湾区大学、清华大学深圳国际研究生院和天津大学的联合研究团队将电弧炉（EAF）代理模型嵌入厂级调度模型，<strong>用同一组操作参数预测出钢质量和熔炼时长，让两者共同约束排产。</strong></p>
   <p class="source"><em>Energy Conversion and Management</em> · 374 (2027) · 122548</p>
   <nav class="actions" aria-label="阅读论文"><a class="pdf" href="../../papers/1-s2.0-S0196890426015177-main.pdf">阅读全文 PDF <span>↗</span></a><a href="https://doi.org/10.1016/j.enconman.2026.122548">期刊原文</a><a href="#citation">引用论文</a><a href="../../en/research/eaf-quality-scheduling/" hreflang="en" lang="en">English</a></nav>
 </header>
 
-<section id="results">
-  <h2>电费为什么下降？</h2>
-  <p>把更多熔炼任务安排到低价时段，可以降低每度电的平均成本。改变炉内操作还会影响熔炼时长和总用电量。论文用同一个 12 炉次参考场景展示了这两个效应。</p>
-  <figure class="comparison">
-    <figcaption>低价时段用电量占电弧炉全天用电量的比例</figcaption>
-    <p>12 炉次参考场景 · 低价时段为 09:00–13:00</p>
-    <div class="bar-row"><span>经验基准</span><span class="track" aria-hidden="true"><i style="width:41.51%"></i></span><b>41.51%</b></div>
-    <div class="bar-row proposed"><span>联合优化</span><span class="track" aria-hidden="true"><i style="width:73.60%"></i></span><b>73.60%</b></div>
-    <div class="scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
-    <p class="figure-note">同一天，全流程用电量从 <strong>429.54 MWh</strong> 降至 <strong>398.52 MWh</strong>，降幅为 <strong>7.22%</strong>。<a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=13">原文图 10</a></p>
+<section id="background">
+  <h2>厂级排产为何要考虑炉内反应？</h2>
+  <p>一炉钢何时出钢，既影响后续精炼，也影响下一炉何时开工。资源–任务网络（RTN）把设备和物料看作资源，把加工和转运看作任务，适合统筹工序衔接、设备占用和物料平衡。</p>
+  <figure class="study-figure" id="fig-1">
+    <a class="full-image" href="../../assets/images/research/ecm-122548/plant-furnace.png" aria-label="查看大图 · 厂级生产调度与炉级工艺操作的关系">
+      <img src="../../assets/images/research/ecm-122548/plant-furnace.png" width="2275" height="882" alt="厂级 RTN 与电弧炉代理模型通过两条路径联立，绿色表示熔炼时长约束设备占用，紫色表示出钢质量约束工序放行。" loading="eager" decoding="async">
+    </a>
+    <figcaption><span><b>图 1</b> 厂级生产调度与炉级工艺操作的关系</span><a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=3">原文图 1</a></figcaption>
   </figure>
-  <p>为了比较不同电价下的表现，研究将 50 条日前电价曲线分别用于 4、8、12 和 24 炉次的生产计划，共得到 200 个配对场景。在经验基准电费为正的场景中，先计算每个场景的全流程电费节省率，再按生产规模取中位数。四个中位数的范围为 11.04%–16.51%。<a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=11">原文第 4.3.1 节</a></p>
+  <p>图 1 上半部分展示厂级调度，下半部分展示炉内工艺响应。部分 RTN 模型按固定配比供氧和用料，再根据预设电量和电弧功率推算工时。这样处理，容易忽略炉内反应对排产的两方面影响。</p>
+  <h3>提高功率后，出钢温度可能超限</h3>
+  <p>电弧功率和供氧、喷碳、加渣共同影响炉内热平衡及脱碳、脱磷反应。低价时若提高功率并按比例增加供氧和喷碳，电弧供热与氧化放热可能同时增加，使出钢温度超过上限。</p>
+  <h3>仅考虑电能，可能高估熔炼时长</h3>
+  <p>若氧化反应放热多于预期，熔炼所需电量就会低于预设值。此时用预设电量除以电弧功率，可能高估熔炼所需时间，挤占后续炉次可用的时段。</p>
 </section>
 
 <section id="method">
-  <h2>如何把钢水质量约束写进日前调度模型？</h2>
-  <p>在工业需求响应中，电弧炉（EAF）可以调整开炉时间和功率。但即使两炉钢用电量相同，供氧和喷碳方式不同，出钢温度、终点碳磷含量和熔炼时间也可能不同。只给每炉分配电量，排程模型就无法判断何时可以出钢。</p>
-  <ol class="steps">
-    <li><strong>逐炉预测工艺结果。</strong>用机理仿真数据训练 ReLU 神经网络代理模型。输入包括电弧功率、氧枪供氧流量、二次燃烧供氧流量、喷碳速率和加渣速率，输出为出钢温度、终点碳含量、终点磷含量和熔炼时长。</li>
-    <li><strong>把预测与排程联立求解。</strong>将训练好的网络等价改写为混合整数线性约束，嵌入资源–任务网络（RTN）。调度模型为质量预测误差和熔炼时长留出裕度，按 15 分钟一个时段安排全天的设备占用。</li>
-    <li><strong>复核每炉的可行性。</strong>混合整数线性规划（MILP）协调电弧炉、氩氧脱碳、钢包精炼和连铸工序。得到排程后，再把逐炉操作量送回机理模型，检查温度、成分和熔炼时长。</li>
-  </ol>
-  <p class="footnote"><a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=6">代理模型与线性化方法，原文图 2</a> · <a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=7">工况与投入范围，原文表 1</a></p>
+  <h2>炉内工艺响应怎样进入排产？</h2>
+  <p>机理模型能模拟炉内反应，但在排产时反复求解非线性方程，计算代价很高。若等到排产后才仿真，虽然能发现质量或工时偏差，却无法让这些工艺响应直接约束排产决策。</p>
+  <p>团队用 1 万组机理仿真数据建立电弧炉神经网络代理模型，将训练好的 ReLU 网络等价转写为混合整数线性约束并嵌入 RTN。这样，混合整数线性规划（MILP）就能同时优化工序的开工与转运时刻，以及每炉的五项输入，即电弧功率、氧枪供氧流量、二次燃烧供氧流量、喷碳速率和加渣速率。</p>
+  <figure class="study-figure" id="fig-2">
+    <a class="full-image" href="../../assets/images/research/ecm-122548/surrogate.png" aria-label="查看大图 · 电弧炉代理模型的构建与嵌入流程">
+      <img src="../../assets/images/research/ecm-122548/surrogate.png" width="2600" height="1002" alt="机理仿真生成输入和响应样本，训练 ReLU 网络后将其转写为混合整数线性约束，嵌入排产模型。" loading="lazy" decoding="async">
+    </a>
+    <figcaption><span><b>图 2</b> 电弧炉代理模型的构建与嵌入流程</span><a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=6">原文图 2</a></figcaption>
+  </figure>
+  <h3>用出钢温度和成分筛选可行的操作方案</h3>
+  <p><a href="#fig-1">图 1</a> 中的紫色箭头表示质量约束。代理模型根据五项输入预测出钢温度、终点碳含量和磷含量。调度模型按预测误差收紧允许范围，排除任一指标超限的操作方案。</p>
+  <h3>按同一组操作参数确定每炉的占炉时间</h3>
+  <p><a href="#fig-1">图 1</a> 中的绿色箭头表示熔炼时长如何决定设备占用。调度模型将预测时长加上裕度，再按 15 分钟的调度间隔向上取整，确定每炉最短占炉时间，据此安排转运和下一炉开工。</p>
 </section>
 
-<section id="quality">
-  <h2>同一炉钢，两种方案都能达标吗？</h2>
-  <p>以代表性炉次 H12 为例，经验基准和联合优化方案都满足了三项出钢质量约束。联合优化方案在 41.17 分钟时达到出钢条件，比经验基准早 8.38 分钟。</p>
+<section id="results">
+  <h2>能省多少电费，出钢质量如何？</h2>
+  <p>团队选取山东市场 50 条日前电价曲线，按 4、8、12、24 炉四种生产规模构建 200 组配对算例，用 85 吨电弧炉机理模型逐炉复核。在相同电价和产量要求下，以下三种方案均须满足出钢质量约束。</p>
   <table>
-    <caption>H12 机理模型复核结果与算例限值</caption>
-    <thead><tr><th scope="col">指标</th><th scope="col">经验基准</th><th scope="col">联合优化</th><th scope="col">算例限值</th></tr></thead>
+    <caption>三种排产方案如何确定工时与炉内操作</caption>
+    <thead><tr><th scope="col">方案</th><th scope="col">熔炼时长</th><th scope="col">供氧和用料</th></tr></thead>
     <tbody>
-      <tr><th scope="row">出钢温度 (°C)</th><td>1665.06</td><td>1665.06</td><td>1650–1700</td></tr>
-      <tr><th scope="row">终点碳含量 (%)</th><td>0.0648</td><td>0.0786</td><td>0.05–0.11</td></tr>
-      <tr><th scope="row">终点磷含量 (%)</th><td>0.0089</td><td>0.0150</td><td>0–0.035</td></tr>
-      <tr><th scope="row">熔炼时长 (min)</th><td>49.55</td><td>41.17</td><td>—</td></tr>
+      <tr><th scope="row">经验方案 <small>Empirical</small></th><td>每炉预设电量除以电弧功率</td><td>按固定配比投入</td></tr>
+      <tr><th scope="row">工时修正方案 <small>Empirical-Cal</small></th><td>由代理模型预测</td><td>保留固定配比</td></tr>
+      <tr><th scope="row">联合优化方案 <small>Proposed</small></th><td>由代理模型预测</td><td>与电弧功率、工序时刻联合优化</td></tr>
     </tbody>
   </table>
-  <p class="footnote">数据来自<a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=8">表 2</a>和<a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=11">图 6 的结果分析</a>。算例限值取决于工况，其他钢种需重新设定。</p>
+  <h3 id="cost">占炉时间相同，联合调节功率、供氧和用料仍能节费</h3>
+  <p>图 3 比较了三种方案在四种生产规模下的全流程电费。以经验方案为基准，联合优化方案的节费率中位数为 <strong>11.04%–16.51%</strong>。在 200 组配对算例中，工时修正方案和联合优化方案都为每炉预留 45 分钟。以工时修正方案为基准，联合优化方案的节费率中位数仍有 <strong>6.80%–7.14%</strong>。</p>
+  <figure class="study-figure" id="fig-3">
+    <a class="full-image" href="../../assets/images/research/ecm-122548/electricity-cost.png" aria-label="查看大图 · 四种生产规模下的全流程电费">
+      <img src="../../assets/images/research/ecm-122548/electricity-cost.png" width="1800" height="1172" alt="4、8、12、24 炉下经验、工时修正和联合优化方案的全流程电费分布，联合优化方案在各规模的电费中位数均最低。" loading="lazy" decoding="async">
+    </a>
+    <figcaption><span><b>图 3</b> 四种生产规模下的全流程电费</span><a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=12">原文图 9</a></figcaption>
+  </figure>
+  <p>第二组对照中，占炉时间保持相同，因此这部分节费体现了放开固定配比、联合调节功率和物料投入的价值。两组节费率均只统计相应基准电费为正的算例，分别在每种生产规模下取中位数，<strong>两组结果不能相加</strong>。<a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=11">原文第 4.3.1 节</a></p>
+  <h3 id="quality">加入质量约束后，出钢温度和钢水成分均达标</h3>
+  <p>图 4 对比了不同方案的出钢温度和终点碳、磷含量。取消经验方案的质量约束（NoQC）后，出钢温度中位数超过 1700 ℃ 上限，碳含量中位数也略超标。加入约束后，经验方案和联合优化方案在机理复核中均满足三项出钢要求。</p>
+  <figure class="study-figure" id="fig-4">
+    <a class="full-image" href="../../assets/images/research/ecm-122548/outlet-quality.png" aria-label="查看大图 · 不同方案下的出钢温度、碳含量和磷含量">
+      <img src="../../assets/images/research/ecm-122548/outlet-quality.png" width="1800" height="2218" alt="无质量约束时温度和碳含量中位数超限。经验方案和联合优化方案的三项指标均在绿色允许区间内。" loading="lazy" decoding="async">
+    </a>
+    <figcaption><span><b>图 4</b> 不同方案下的出钢温度、碳含量和磷含量</span><a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=9">原文图 5</a></figcaption>
+  </figure>
+  <h3 id="time">按每炉工艺参数预测时长，预留时间更贴近熔炼需求</h3>
+  <p>图 5 将 12 炉算例的占炉时间与仿真熔炼时长逐炉对照。用预留时间减去仿真熔炼时长，经验方案每炉平均多留 <strong>35.58 分钟</strong>，联合优化后平均多留 <strong>2.29 分钟</strong>。在这组算例中，联合优化后的第 5 炉和第 11 炉仍分别超时 0.61 分钟和 0.41 分钟。</p>
+  <figure class="study-figure" id="fig-5">
+    <a class="full-image" href="../../assets/images/research/ecm-122548/furnace-time.png" aria-label="查看大图 · 12 炉算例的占炉时间与仿真熔炼时长">
+      <img src="../../assets/images/research/ecm-122548/furnace-time.png" width="1800" height="1610" alt="两个电弧炉的排产甘特图。相较经验方案，联合优化的预留时间与各炉仿真时长更接近，第 5 和第 11 炉仍略有超时。" loading="lazy" decoding="async">
+    </a>
+    <figcaption><span><b>图 5</b> 12 炉算例的占炉时间与仿真熔炼时长</span><a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=12">原文图 8</a></figcaption>
+  </figure>
 </section>
 
 <section id="limits">
-  <h2>这些结果适用于哪些工况？</h2>
-  <p>研究使用每炉净出钢量为 85 吨的确定性仿真模型，固定装料配方和初始条件。模型尚未用特定钢厂的实测数据独立验证。结论限于研究设定的电弧炉出口质量指标，不涵盖下游成品质量或钢厂全部生产成本。</p>
-  <p>排程还要面对炉次超时的风险。12 炉次示例中，联合优化方案为每炉预留 45 分钟，H5 和 H11 经机理复核分别超出 0.61 和 0.41 分钟。现场应用前需要用目标炉的数据校准模型，并复核时间裕度。<a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=14">原文第 5.2 节</a></p>
+  <h2>钢厂如何释放用电灵活性？</h2>
+  <p>调节功率时，钢厂可结合供氧和用料对钢水温度与成分的影响，确定满足出钢要求的功率范围。安排炉次时，可根据预测熔炼时长和误差裕度确定占炉时间，在工序允许的范围内将用电移至低价时段。厂级生产调度与炉级工艺操作的协同优化，为钢铁等高耗能行业参与需求响应提供了一种方法。</p>
+  <p class="boundary"><strong>适用范围</strong>　节费率来自固定装料配方下的机理仿真，衡量的是全流程电费。模型尚未用特定钢厂的实测数据独立验证。现场应用前，还需按目标炉况校准模型和时间裕度。<a href="../../papers/1-s2.0-S0196890426015177-main.pdf#page=14">原文第 5.2 节</a></p>
 </section>
 
 <section id="citation">
@@ -248,10 +289,13 @@
 </article>
 <nav class="contents" aria-label="本页导读">
     <strong>本页导读</strong>
-    <a href="#results">电费变化</a>
-    <a href="#method">调度模型</a>
-    <a href="#quality">单炉对照</a>
-    <a href="#limits">适用边界</a>
+    <a href="#background">研究背景</a>
+    <a href="#method">研究亮点</a>
+    <a href="#results">数值实验</a>
+    <a href="#cost">全流程电费</a>
+    <a href="#quality">出钢质量</a>
+    <a href="#time">占炉时间</a>
+    <a href="#limits">用电灵活性</a>
     <a href="#citation">引用论文</a>
 </nav>
 </main>
