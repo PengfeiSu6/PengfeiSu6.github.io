@@ -1,0 +1,197 @@
+% !TEX program = xelatex
+% 苏鹏飞 — 中文简历
+%
+% 版式与 cv/Pengfei_Su_CV.tex 相同，该版式参照 Ruike Lyu 公开简历
+% (https://github.com/ruikelyu/ruikelyu.github.io , files/CV_Ruike_Lyu.pdf)。
+% 该仓库网站主题为 MIT 许可证（Copyright 2016 Michael Rose）。
+% 本文件是独立的 LaTeX 文档，不复制主题代码或 Lyu 的个人文字。
+%
+% 中文表述取自 https://pengfeisu6.github.io 的中文页面。
+% 论文题名与期刊名保持英文。网站未写明的事实不要补进 PDF。
+%
+% 使用 XeLaTeX 与 ctex 的 fontset=fandol。Fandol 随 TeX Live / MiKTeX
+% 的 ctex 发行，不依赖 Windows 系统字体，因此 CI 与本机都能编译。
+%
+% 网站未提供、故 PDF 中省略的内容与英文简历相同：现居城市、博士后导师、
+% 学位论文题目、未逐条列出的论文与专利、教学与指导、影响因子与引用数、
+% 会议论文 DOI、2026 年受理专利的公开号。
+%
+\documentclass[10pt,fontset=fandol]{ctexart}
+
+\usepackage[letterpaper,left=0.72in,right=0.72in,top=0.58in,bottom=0.58in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage{fancyhdr}
+
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small 苏鹏飞}
+\fancyhead[R]{\small\thepage}
+\thispagestyle{empty}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{0.72em}%
+  {\bfseries\normalsize #1}\par\vspace{1.5pt}%
+  \hrule height 0.5pt\par\vspace{0.32em}%
+}
+
+\newcommand{\cvsectionnote}[2]{%
+  \vspace{0.72em}%
+  \noindent{\bfseries\normalsize #1}\hfill{\scriptsize #2}\par\vspace{1.5pt}%
+  \hrule height 0.5pt\par\vspace{0.32em}%
+}
+
+\newcommand{\cvsub}[1]{%
+  \vspace{0.18em}%
+  {\bfseries #1}\par\vspace{0.18em}%
+}
+
+% #1 机构, #2 时间, #3 身份, #4 地点（可空）
+\newcommand{\entry}[4]{%
+  \noindent
+  \begin{minipage}[t]{0.74\textwidth}
+    \textbullet\ \textbf{#1}\\
+    \textit{#3}%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.24\textwidth}
+    \raggedleft #2\\
+    \if\relax\detokenize{#4}\relax\else\raggedleft #4\fi
+  \end{minipage}\par\vspace{0.34em}%
+}
+
+\newcommand{\award}[2]{%
+  \noindent
+  \begin{minipage}[t]{0.86\textwidth}\raggedright #1\end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.12\textwidth}\raggedleft #2\end{minipage}\par\vspace{0.14em}%
+}
+
+\newcommand{\pub}[2]{%
+  \noindent
+  \begin{minipage}[t]{0.38in}
+    \raggedleft [#1]
+  \end{minipage}\hspace{0.45em}%
+  \begin{minipage}[t]{\dimexpr\textwidth-0.38in-0.45em\relax}
+    #2%
+  \end{minipage}\par\vspace{0.28em}%
+}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 苏鹏飞}\\[0.42em]
+{\small
+  \href{https://pengfeisu6.github.io}{https://pengfeisu6.github.io}
+  \ \textbar\ %
+  \href{mailto:aca_spf@163.com}{aca\_spf@163.com}
+}\\[0.32em]
+{\small 工业负荷灵活性、炼钢流程优化排产、\\
+混合储能与需求响应、多能源系统协同}
+\end{center}
+
+\cvsection{科研任职}
+
+\entry{大湾区大学与清华大学深圳研究院博士后站}
+{2025.09--至今}
+{博士后}
+{}
+
+\cvsection{工作经历}
+
+\entry{阳光电源股份有限公司}
+{2020.07--2021.01}
+{电气工程师}
+{}
+
+\cvsection{教育背景}
+
+\entry{英国卡迪夫大学}
+{2021.03--2025.06}
+{电气工程博士。导师：周越、吴建中、Meysam Qadrdan}
+{}
+
+\entry{天津大学}
+{2017.09--2020.01}
+{电气工程硕士}
+{}
+
+\entry{东北电力大学}
+{2013.09--2017.06}
+{电气工程及其自动化学士}
+{}
+
+\cvsectionnote{论文与专利}
+{J\,=\,期刊论文，\ C\,=\,会议论文，\ P\,=\,专利，\ *\,=\,通讯作者}
+
+\cvsub{期刊论文}
+
+\pub{J.3}{\textbf{P. Su}, Y. Zhou*, H. Li, H. D. Perez, and J. Wu, ``\href{https://doi.org/10.1016/j.enconman.2026.122384}{Decarbonisation pathways for a steel plant within an evolving hydrogen-driven regional energy system},'' \emph{Energy Conversion and Management}, vol.~373, Art.~no.~122384, 2027.02.}
+
+\pub{J.2}{\textbf{P. Su}, Y. Zhou*, H. Li, H. D. Perez, and J. Wu, ``\href{https://doi.org/10.1016/j.apenergy.2025.125412}{Cost-effective scheduling of a hydrogen-based iron and steel plant powered by a grid-assisted renewable energy system},'' \emph{Applied Energy}, vol.~384, Art.~no.~125412, 2025.04.}
+
+\pub{J.1}{\textbf{P. Su}, Y. Zhou*, and J. Wu, ``\href{https://doi.org/10.1016/j.jclepro.2023.139350}{Multi-objective scheduling of a steelmaking plant integrated with renewable energy sources and energy storage systems: Balancing costs, emissions and make-span},'' \emph{Journal of Cleaner Production}, vol.~428, Art.~no.~139350, 2023.}
+
+\cvsub{会议论文}
+
+\pub{C.2}{\textbf{P. Su} and Y. Zhou, ``Demand response from steelmaking process coordinated with energy storage systems,'' \emph{IEEE PES Innovative Smart Grid Technologies Europe (ISGT EUROPE)}, pp.~1--5, 2023.（会议口头报告）}
+
+\pub{C.1}{\textbf{P. Su} and Y. Zhou, ``Optimal scheduling of steelmaking process considering multiple electricity bill components,'' \emph{IEEE Conference on Energy Internet and Energy System Integration (EI\textsuperscript{2})}, pp.~4287--4291, 2023.（会议口头报告）}
+
+\cvsub{专利}
+
+\pub{P.4}{陈戈、\textbf{苏鹏飞}、邓浩然，「炼钢生产调度优化方法、装置和程序产品」，国家发明专利，2026-09-18，已受理。}
+
+\pub{P.3}{\textbf{苏鹏飞}、吕建党、高超、张锐，「光伏逆变器故障检测方法、设备及介质」，国家发明专利，CN112731022B，2023-06-23，已授权。}
+
+\pub{P.2}{\textbf{苏鹏飞}、杨宗军、李凡，「光伏逆变器的状态检测方法、装置及计算机可读存储介质」，国家发明专利，CN113092900B，2023-04-07，已授权。}
+
+\pub{P.1}{王丹、马喜然、\textbf{苏鹏飞}，「一种户用微网能量路由器能量管理单元的本地控制方法」，国家发明专利，CN110535190B，2023-05-05，已授权。}
+
+\noindent\begin{minipage}{\textwidth}
+\cvsection{科研项目}
+\entry{SUSTAIN Manufacturing Hub（SUSTAIN 制造中心）}
+{2019.03--2026.09}
+{可行性研究项目子课题负责人，EP/S018107/1}
+{}
+\noindent\hspace{1.15em}英国工程与自然科学基金会资助项目。负责子课题 1「基于炼钢流程机制的钢厂多目标日前排产优化」，开发电炉炼钢流程能量管理算法并协助部署于钢厂数字孪生测试平台。\par\vspace{0.35em}
+\end{minipage}
+
+\noindent\begin{minipage}{\textwidth}
+\entry{\href{https://cordis.europa.eu/project/id/101096946}{FlexCHESS · 基于互联互通的混合储能系统的灵活性服务}}
+{2022.12--2025.11}
+{技术骨干，欧盟「欧洲地平线」101096946}
+{}
+\noindent\hspace{1.15em}研究工业流程灵活性与储能系统结合的混合储能系统及其在电网灵活性服务中的应用；相关成果在 IEEE PES ISGT Europe、IEEE EI\textsuperscript{2} 会议作口头报告。\par\vspace{0.35em}
+\end{minipage}
+
+\entry{\href{https://gtr.ukri.org/projects?ref=EP\%2FT021969\%2F1\#/tabOverview}{MC2 · 信息物理融合的城市能源系统分区协调控制}}
+{2020.03--2024.03}
+{技术骨干，NSFC--EPSRC 国际合作重点项目 EP/T021969/1}
+{}
+\noindent\hspace{1.15em}负责工业负荷灵活性评估及参与电网需求侧响应服务潜力研究；与 SUSTAIN 合作开发面向炼钢厂智能灵活运营的数字孪生方法。\par\vspace{0.15em}
+
+\cvsection{学术兼职与服务}
+
+\noindent\textbullet\ IEEE Member、CIGRE UK NGN Member。\par\vspace{0.22em}
+\noindent\textbullet\ \emph{Electronics} 专刊 ``AI-Enabled Demand-Side Flexibility: Forecasting, Coordination and Market Participation'' 客座编辑（截稿 2027-07-15）。\par\vspace{0.22em}
+\noindent\textbullet\ 《中国电力》「面向新型电力系统安全稳定运行的多元负荷可调能力与互动关键技术」专栏特约主编（截稿 2026-12-31）。\par\vspace{0.22em}
+\noindent\textbullet\ IEEE EI\textsuperscript{2} 2026、IEEE I\&CPS Asia 2026 等会议特别分会主席。\par\vspace{0.22em}
+\noindent\textbullet\ IEEE EI\textsuperscript{2} 2026 特别分会受邀报告。\par\vspace{0.22em}
+\noindent\textbullet\ \emph{Applied Energy}、\emph{Journal of Cleaner Production}、\emph{Energy} 等学术期刊审稿人。\par
+
+\cvsection{荣誉奖项}
+
+\award{IEEE I\&CPS Asia 2026 杰出组织奖}{2026}
+\award{ICSCGE 2026 最佳审稿人}{2026}
+\award{Sustainability in Steel SUSTAIN Conference 最佳海报奖}{2024}
+\award{国家留学基金委公派留学奖学金}{2020}
+\award{阳光电源--阳光智维科技子公司技术部季度之星}{2020}
+\award{天津大学优秀毕业生}{2020}
+\award{《电力建设》期刊优秀论文奖}{2019}
+\award{「互联网+」大学生创新创业大赛（基于区块链的互联网创新）华北赛区二等奖}{2018}
+
+\end{document}

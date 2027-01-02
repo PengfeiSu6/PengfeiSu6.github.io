@@ -17,14 +17,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile CV
+      - name: Compile English CV
         uses: xu-cheng/latex-action@v3
         with:
           root_file: Pengfei_Su_CV.tex
           working_directory: cv
           compiler: pdflatex
-      - name: Upload PDF
+      - name: Compile Chinese CV
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: Pengfei_Su_CV_zh.tex
+          working_directory: cv
+          compiler: xelatex
+      - name: Upload PDFs
         uses: actions/upload-artifact@v4
         with:
           name: Pengfei_Su_CV
-          path: cv/Pengfei_Su_CV.pdf
+          path: |
+            cv/Pengfei_Su_CV.pdf
+            cv/Pengfei_Su_CV_zh.pdf
