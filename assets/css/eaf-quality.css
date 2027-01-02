@@ -1,0 +1,112 @@
+/* Companion pages for the EAF paper. The site masthead and footer use the shared theme. */
+#main.eaf-layout {
+  --ink: #223946;
+  --teal: #086961;
+  --rule: #d7e1e2;
+  --muted: #51646e;
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) 10.6rem;
+  gap: clamp(2rem, 5vw, 4.8rem);
+  justify-content: center;
+  align-items: start;
+  margin-top: 2rem;
+  padding-inline: 1.3rem;
+}
+#main.eaf-layout::before, #main.eaf-layout::after { display: none; }
+.eaf-layout article { grid-area: 1 / 1; min-width: 0; color: #35474f; font-size: .96rem; line-height: 1.7; }
+.eaf-layout article:lang(zh-CN) { line-height: 1.9; }
+.eaf-layout a { color: #126565; text-underline-offset: .18em; }
+.eaf-layout a:hover { color: #17314c; text-decoration: underline; }
+.eaf-layout :focus-visible { outline: 2px solid #087771; outline-offset: 4px; }
+.eaf-layout .crumbs, .eaf-layout .source, .eaf-layout .footnote {
+  font-size: .82em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.eaf-layout .crumbs { display: flex; flex-wrap: wrap; gap: .7em; align-items: center; }
+.eaf-layout .crumbs span { color: #9cacae; }
+.eaf-layout .crumbs a, .eaf-layout .contents a { text-decoration: none; }
+.eaf-layout h1, .eaf-layout h2 {
+  color: var(--ink);
+  text-wrap: balance;
+  line-height: 1.28;
+  letter-spacing: -.025em;
+}
+.eaf-layout h1 { margin: .55em 0; font-size: clamp(1.7rem, 3.2vw, 2.25rem); }
+.eaf-layout h1:lang(zh-CN) { line-height: 1.4; letter-spacing: 0; }
+.eaf-layout h2 { font-size: 1.42em; margin: 0 0 .72em; }
+.eaf-layout h2:lang(zh-CN) { letter-spacing: 0; line-height: 1.5; }
+.eaf-layout section { margin-top: 1.85rem; padding-top: 1.7rem; border-top: 1px solid var(--rule); scroll-margin-top: 1.1rem; }
+.eaf-layout p { margin: 0 0 1em; text-wrap: pretty; }
+.eaf-layout .lead { font-size: 1.08em; color: var(--ink); }
+.eaf-layout .lead + p strong { white-space: nowrap; color: var(--teal); }
+.eaf-layout .source { margin: 1.4em 0 .9em; }
+.eaf-layout .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85em 1.45em; font-size: .85em; font-weight: 600; }
+.eaf-layout .actions .pdf { background: var(--teal); color: #fff; padding: .48em 1em; border-radius: 3px; text-decoration: none; }
+.eaf-layout .actions .pdf:hover { background: var(--ink); }
+.eaf-layout .pdf span { margin-left: .3em; }
+.eaf-layout .contents { position: sticky; top: 2rem; grid-area: 1 / 2; border-left: 1px solid var(--rule); padding: 0 0 0 1.1em; font-size: .79rem; line-height: 1.45; }
+.eaf-layout .contents strong { color: var(--ink); }
+.eaf-layout .contents a { display: block; margin-top: 1em; color: var(--muted); }
+.eaf-layout .contents a:hover { color: var(--teal); text-decoration: underline; }
+.eaf-layout .steps { padding-left: 1.4em; margin: 0 0 1em; }
+.eaf-layout .steps li { padding-left: .35em; margin-bottom: .95em; }
+.eaf-layout .steps li::marker { color: var(--teal); font-weight: 700; }
+.eaf-layout .comparison {
+  --label: 6em;
+  --number: 4.3em;
+  display: block;
+  padding: 1.2em 1.4em;
+  margin: 1.35em 0;
+  background: #f3f7f7;
+  border-top: 2px solid var(--teal);
+  border-radius: 0;
+  font-variant-numeric: tabular-nums;
+}
+.eaf-layout .comparison figcaption { margin: 0; font: inherit; font-weight: 700; line-height: 1.45; color: var(--ink); }
+.eaf-layout .comparison p { margin: .3em 0 1.2em; font-size: .84em; color: var(--muted); }
+.eaf-layout .bar-row { display: grid; grid-template-columns: var(--label) minmax(0,1fr) var(--number); align-items: center; font-size: .88em; margin: .6em 0; }
+.eaf-layout .track { height: .85em; background: #e0e8e9; }
+.eaf-layout .track i { display: block; height: 100%; background: #708797; }
+.eaf-layout .bar-row b { text-align: right; }
+.eaf-layout .proposed { color: var(--teal); }
+.eaf-layout .proposed i { background: var(--teal); }
+.eaf-layout .scale { display: flex; margin: -.25em var(--number) 0 var(--label); font-size: .88em; justify-content: space-between; color: var(--muted); }
+.eaf-layout .scale span { font-size: .82em; }
+.eaf-layout .comparison p.figure-note { border-top: 1px solid var(--rule); padding-top: 1em; margin: 1.15em 0 0; }
+.eaf-layout table { display: table; width: 100%; margin: 1.5em 0 .7em; border-collapse: collapse; font-size: .86em; font-variant-numeric: tabular-nums; }
+.eaf-layout caption { text-align: left; color: var(--ink); font-weight: bold; margin-bottom: .55em; }
+.eaf-layout th, .eaf-layout td { padding: .7em .5em; border: 0; border-bottom: 1px solid var(--rule); text-align: right; line-height: 1.45; }
+.eaf-layout th:first-child { text-align: left; }
+.eaf-layout thead th { background: #eef4f4; color: var(--ink); }
+.eaf-layout tbody th { font-weight: 500; }
+.eaf-layout td:nth-child(3) { color: var(--teal); font-weight: 700; }
+.eaf-layout #citation { overflow-wrap: anywhere; font-size: .92em; }
+.eaf-layout #citation details { margin-bottom: 1.25em; }
+.eaf-layout #citation summary { color: var(--teal); cursor: pointer; font-weight: bold; }
+.eaf-layout #citation pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1.1em; line-height: 1.5; font-size: .88em; background: #f3f7f7; color: var(--ink); }
+@media (max-width: 940px) {
+  #main.eaf-layout { display: block; max-width: 43rem; margin: 1.3rem auto; }
+  .eaf-layout .contents { display: none; }
+}
+@media (max-width: 560px) {
+  #main.eaf-layout { padding-inline: 1rem; }
+  .eaf-layout article { font-size: 1rem; }
+  .eaf-layout h1 { font-size: 1.65rem; }
+  .eaf-layout h2 { font-size: 1.32rem; }
+  .eaf-layout .actions { gap: .8em 1em; }
+  .eaf-layout .comparison { padding: 1em; --label: 5.4em; --number: 4em; }
+  .eaf-layout table { font-size: clamp(12px, 3.4vw, 14px); }
+  .eaf-layout th, .eaf-layout td { padding: .7em .22em; }
+  .eaf-layout th:first-child { max-width: 7em; overflow-wrap: anywhere; }
+}
+@media print {
+  #main.eaf-layout { display: block; padding: 0; }
+  .eaf-layout .contents, .eaf-layout .actions, .eaf-layout details { display: none; }
+  .eaf-layout figure, .eaf-layout table { break-inside: avoid; }
+}
+
+/* Provide a wrapping menu when the theme's JavaScript is unavailable. */
+.no-js .greedy-nav .visible-links { display: flex; flex-wrap: wrap; align-items: center; }
+.no-js .greedy-nav button, .no-js .greedy-nav .hidden-links { display: none; }
+.no-js .greedy-nav .visible-links li { display: block; }
